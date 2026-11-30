@@ -52,16 +52,24 @@
         exit;
     }
 
+    // URI en minuscules (utilisee pour le routage API et les exclusions de rate limit)
+    $lowerUri = strtolower($uri);
+
     // Global rate limit per IP (DDoS protection)
-    $clientIp = getClientIdentifier();
-    $maxAttempts = 40;
-    if(!empty($_SESSION['username']) || !empty($_SESSION['discord_id'])){ // Determine max attempts based on user authentication (classic or Discord)
-        $maxAttempts = 100;
-    };
-    checkRateLimitByIP($pdo, 'global', $maxAttempts, 1);
+    // /api/data est exclu du quota global : cet endpoint de collecte est appele
+    // plusieurs fois par visite (chargement, envoi periodique, clics) et ne doit
+    // pas consommer le quota des pages, sinon les visites normales finissent en 429.
+    // Il possede sa propre limite dediee dans src/php/api/data.php.
+    if ($lowerUri !== 'api/data') {
+        $clientIp = getClientIdentifier();
+        $maxAttempts = 40;
+        if(!empty($_SESSION['username']) || !empty($_SESSION['discord_id'])){ // Determine max attempts based on user authentication (classic or Discord)
+            $maxAttempts = 100;
+        };
+        checkRateLimitByIP($pdo, 'global', $maxAttempts, 1);
+    }
 
     // Route API (case-insensitive, file-based routing)
-    $lowerUri = strtolower($uri);
     if (str_starts_with($lowerUri, 'api')) {
         logSecurityEvent('api_visit', ['url' => $uri]);
         $userId = null;

@@ -9,8 +9,15 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/src/php/logging.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/src/php/rate_limiter.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/src/php/discord_hook.php';
 
-// Rate limiting
-checkRateLimitByIP($pdo, 'data_collect', 10, 15);
+// Rate limiting dedie (l'endpoint est exclu du quota global dans index.php)
+// Calcul pour un visiteur tres actif sur la fenetre de 15 min (900 s) :
+//   - navigation rapide : 1 page / 10 s        -> 900 / 10 = 90 pages
+//   - 1 envoi page_load par page               -> 90
+//   - 1 envoi click par navigation (lien)      -> 90
+//   - 1 envoi periodic toutes les 30 s         -> 900 / 30 = 30
+//   - total maximum                            -> 210
+//   - marge                                    -> 300
+checkRateLimitByIP($pdo, 'data_collect', 300, 15);
 
 // Increment data views counter
 logSecurityEvent('snitching', ['url' => $uri]);
