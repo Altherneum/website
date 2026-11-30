@@ -7,6 +7,7 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/src/php/loadEnv.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/src/php/PDO.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/src/php/logging.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/src/php/rate_limiter.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/src/php/discord_hook.php';
 
 // Rate limiting
 checkRateLimitByIP($pdo, 'data_collect', 10, 15);
@@ -448,6 +449,56 @@ try {
     $stmt->bindParam(':fingerprint', $fingerprint, PDO::PARAM_STR);
     $stmt->bindParam(':raw_data', $rawData, PDO::PARAM_STR);
     $stmt->execute();
+
+    // Notifie le webhook Discord au premier envoi (empreinte complète).
+    // Les envois périodiques (source = periodic/click/error) sont ignorés
+    // pour ne pas saturer le webhook (limite Discord ~30 messages/minute).
+    if ($source === 'page_load') {
+        $discordPageUrl = $path;
+        if ($discordPageUrl === '' && isset($_SERVER['HTTP_REFERER'])) {
+            $discordPageUrl = (string) $_SERVER['HTTP_REFERER'];
+        }
+
+        $discordVisit = [
+            'page_url' => $discordPageUrl,
+            'ip' => $visitorIp,
+            'user_agent' => $userAgent,
+            'referrer' => $referrer,
+            'username' => $_SESSION['username'] ?? '',
+            'discord_username' => $_SESSION['discord_username'] ?? '',
+            'fingerprint' => $fingerprint,
+            'platform' => $platform,
+            'oscpu' => $oscpu,
+            'language' => $language,
+            'languages' => $languages,
+            'screen_resolution' => $screenResolution,
+            'color_depth' => $colorDepth,
+            'pixel_depth' => $pixelDepth,
+            'time_zone' => $timeZone,
+            'timezone_offset' => $timezoneOffset,
+            'gpu' => $gpu,
+            'gpu_adapter' => $gpuAdapter,
+            'device_memory' => $deviceMemory,
+            'hardware_concurrency' => $hardwareConcurrency,
+            'connection_effective_type' => $connectionEffectiveType,
+            'connection_downlink' => $connectionDownlink,
+            'connection_save_data' => $connectionSaveData,
+            'battery_level' => $batteryLevel,
+            'battery_charging' => $batteryCharging,
+            'is_mobile' => $isMobile,
+            'webdriver' => $webdriver,
+            'headless_score' => $headlessScore,
+            'app_name' => $appName,
+            'app_version' => $appVersion,
+            'cookies_enabled' => $cookiesEnabled,
+            'do_not_track' => $doNotTrack,
+            'source' => $source,
+            'page_load_time' => $pageLoadTime,
+            'time_spent' => $timeSpent,
+            'scroll_percentage' => $scrollPercentage,
+        ];
+        discordHookNotify($discordVisit, 'fingerprint');
+    }
 
     echo json_encode([
         'success' => true,

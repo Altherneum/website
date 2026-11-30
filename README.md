@@ -41,6 +41,15 @@ start.sh
 ## Tests automatiques
 [./.github/workflows/ci.yml](/.github/workflows/ci.yml)
 
+## Notification Discord des visites
+- Variables `.env` :
+  - `DISCORD_WEBHOOK_VISIT` : URL du webhook Discord (vide = désactivé)
+- [./public/src/php/discord_hook.php](/public/src/php/discord_hook.php) envoie un message :
+  - à chaque chargement de page HTML (`public/index.php`)
+  - au premier envoi de données du visiteur (`/api/data`, `source=page_load`), avec l'empreinte (fingerprint)
+- Les envois périodiques de `/api/data` sont ignorés pour respecter la limite Discord (~30 messages/minute)
+
+
 ## Comment le site marche
 ### Index.php
 - [./public/index.php](/public/index.php)

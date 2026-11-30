@@ -31,6 +31,7 @@
     require_once $_SERVER['DOCUMENT_ROOT'] . '/src/php/PDO.php';
     require_once $_SERVER['DOCUMENT_ROOT'] . '/src/php/rate_limiter.php';
     require_once $_SERVER['DOCUMENT_ROOT'] . '/src/php/view_counter.php';
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/src/php/discord_hook.php';
 
     $uri = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
 
@@ -138,6 +139,17 @@
         $visitContext['discord_username'] = $_SESSION['discord_username'];
     }
     logSecurityEvent('visit', $visitContext);
+
+    // Notifie le webhook Discord de chaque chargement de page HTML.
+    $discordVisit = [
+        'page_url' => discordHookCurrentPageUrl(),
+        'ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown',
+        'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? '',
+        'referrer' => $_SERVER['HTTP_REFERER'] ?? '',
+        'username' => $_SESSION['username'] ?? '',
+        'discord_username' => $_SESSION['discord_username'] ?? '',
+    ];
+    discordHookNotify($discordVisit);
 ?>
 
 <body>
