@@ -4130,7 +4130,7 @@ var musicLinks = [
     },
     {
         "videoID": "iJ2AzYfLFCQ",
-        "category": "phonk",
+        "category": "phonk hardbass",
         "top": true,
         "title": "PSL (Slowed)"
     },
@@ -8097,7 +8097,7 @@ var musicLinks = [
     },
     {
         "videoID": "biMn4OV4D3E",
-        "category": "todo",
+        "category": "hardbass electro phonk",
         "title": "Struwwelpeter"
     },
     {
@@ -8574,7 +8574,8 @@ var musicLinks = [
     },
     {
         "videoID": "qN_ecsamhms",
-        "category": "todo",
+        "category": "phonk electro hardbass",
+        "top": true,
         "title": "MONTAGEM TOMADA (Slowed)"
     },
     {
@@ -8700,7 +8701,8 @@ var musicLinks = [
     },
     {
         "videoID": "ynImqcy1hmA",
-        "category": "todo",
+        "category": "phonk electro trool hardbass",
+        "top": true,
         "title": "BAD PARENTING FUNK V2"
     },
     {
@@ -8710,7 +8712,8 @@ var musicLinks = [
     },
     {
         "videoID": "szJn6ayPv-4",
-        "category": "todo",
+        "category": "phonk electro",
+        "top": true,
         "title": "Eternxlkz - BRODYAGA FUNK (Official Audio)"
     },
     {
@@ -8963,7 +8966,7 @@ var musicLinks = [
     },
     {
         "videoID": "qbFsiN9M9a4",
-        "category": "todo",
+        "category": "phonk electro",
         "title": "BARUDAK PHONK TERROR"
     },
     {
@@ -10070,7 +10073,8 @@ var musicLinks = [
     },
     {
         "videoID": "C5Ggm0Yplso",
-        "category": "todo",
+        "category": "phonk histoire electro",
+        "top": true,
         "title": "DENISE FUNK"
     },
     {
@@ -10110,7 +10114,8 @@ var musicLinks = [
     },
     {
         "videoID": "2g180x4MJ7E",
-        "category": "todo",
+        "category": "phonk electro hardbass",
+        "top": true,
         "title": "MI MI MI (TRVXER, HEXDLESS, LXST GARDEN HARDTEKK SUPER SLOWED MIX)"
     },
     {
@@ -10218,7 +10223,8 @@ var musicLinks = [
     },
     {
         "videoID": "5iXr6iPQuXA",
-        "category": "todo",
+        "category": "phonk electro",
+        "top": true,
         "title": "NEW JEANS FUNK (Preview)"
     },
     {
@@ -10253,7 +10259,8 @@ var musicLinks = [
     },
     {
         "videoID": "ZB0amc1TZ3Y",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "NO BATIDÃO"
     },
     {
@@ -10338,7 +10345,8 @@ var musicLinks = [
     },
     {
         "videoID": "MXLhhp-0d5U",
-        "category": "todo",
+        "category": "phonk electro trool",
+        "top": true,
         "title": "BENDY FUNK"
     },
     {
@@ -10402,12 +10410,14 @@ var musicLinks = [
     },
     {
         "videoID": "HQpzn26CM9o",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "MONTAGEM BATIDA JUMPSTYLE"
     },
     {
         "videoID": "Vwnw_1TGjrw",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "MONTAGEM BATIDA JUMPSTYLE (Ultra Slowed)"
     },
     {
@@ -11003,7 +11013,8 @@ var musicLinks = [
     },
     {
         "videoID": "HAEWJMPzSMs",
-        "category": "todo",
+        "category": "electro hardbass phonk",
+        "top": true,
         "title": "BAUCHNABELPIERCING (REMIX)"
     },
     {
@@ -11269,17 +11280,20 @@ var musicLinks = [
     },
     {
         "videoID": "4hVwgnzxLJo",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "discipline (Slowed)"
     },
     {
         "videoID": "ZBmqn1ECJ1o",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "Tank Triad (Slowed)"
     },
     {
         "videoID": "YtJMCyWRj7A",
-        "category": "todo",
+        "category": "phonk hardbass slavic electro",
+        "top": true,
         "title": "CUTE JUMPSTYLE"
     },
     {
@@ -11294,7 +11308,8 @@ var musicLinks = [
     },
     {
         "videoID": "4IAAhCc0TbM",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "Tank Triad"
     },
     {
@@ -12505,7 +12520,8 @@ var musicLinks = [
     },
     {
         "videoID": "2KMGILeOpdA",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "DudePlaya - V-TRIADS (slowed to perfection)"
     },
     {
@@ -12646,7 +12662,8 @@ var musicLinks = [
     },
     {
         "videoID": "KzDqIaT21po",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "PSL"
     },
     {
@@ -12671,7 +12688,8 @@ var musicLinks = [
     },
     {
         "videoID": "snxjq59OgqU",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "GRAVEYARD (HARDTEKK) (Viral Edit)"
     },
     {
@@ -12724,7 +12742,8 @@ var musicLinks = [
     },
     {
         "videoID": "zlt1lYV8rvo",
-        "category": "todo",
+        "category": "phonk electro hardbass",
+        "top": true,
         "title": "MI MI MI (TRVXER, HEXDLESS, LXST GARDEN HARDTEKK SLOWED MIX)"
     },
     {
@@ -13869,23 +13888,26 @@ var musicLinks = [
     },
     {
         "videoID": "V2Bqt5yJSTg",
-        "category": "phonk hardbass electro",
+        "category": "phonk hardbass",
         "top": true,
         "title": "Annihilate"
     },
     {
         "videoID": "EeS9JN7D0p0",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "Annihilate (Slowed)"
     },
     {
         "videoID": "giAYKRRuE54",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "Annihilate (Super Slowed)"
     },
     {
         "videoID": "dowgfTcZiTw",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "Annihilate (Sped Up)"
     },
     {
@@ -14231,7 +14253,8 @@ var musicLinks = [
     },
     {
         "videoID": "OgiAdfUKJ3c",
-        "category": "todo"
+        "category": "phonk hardbass electro",
+        "top": true,
     },
     {
         "videoID": "q1wK91v0FXI",
@@ -14267,7 +14290,8 @@ var musicLinks = [
     },
     {
         "videoID": "tT_A9Gx4NDc",
-        "category": "todo"
+        "category": "phonk electro",
+        "top": true,
     },
     {
         "videoID": "1wI77WHHNZ0",
@@ -14371,7 +14395,8 @@ var musicLinks = [
     },
     {
         "videoID": "2-mJtglTMI0",
-        "category": "todo"
+        "category": "phonk electro hardbass moody",
+        "top": true,
     },
     {
         "videoID": "d2smz_1L2_0",
@@ -14437,10 +14462,6 @@ var musicLinks = [
         "videoID": "F_X3qKVZrWU",
         "category": "todo"
     },
-    {
-        "videoID": "",
-        "category": "todo"
-    }
 ];
 
 var MusicListType = ["todo", "jazz", "rain", "chill", "asian", "classic", "histoire", "phonk", "rap", "reggae", "trool", "rock", "electro", "hardbass", "slavic", "long", "moody", "nightcore"];
