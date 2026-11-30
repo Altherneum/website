@@ -2,19 +2,28 @@
 // Notification Discord des visites du site.
 // - public/index.php : un message par chargement de page HTML.
 // - src/php/api/data.php : un message par empreinte (source = page_load).
-// L'URL du webhook est lue dans le .env : DISCORD_WEBHOOK_VISIT (vide = désactivé).
+// Une seule URL : DISCORD_WEBHOOK_VISIT. Vide = notifications désactivées.
 // Un échec d'envoi ne doit jamais bloquer la page : timeouts courts et erreurs ignorées.
 
-function discordHookIsConfigured(): bool
+// Retourne l'URL du webhook, ou une chaîne vide si désactivé.
+function discordHookWebhookUrl(): string
 {
     $webhookUrl = getenv('DISCORD_WEBHOOK_VISIT');
-
     if ($webhookUrl === false) {
-        return false;
+        return '';
     }
 
     $webhookUrl = trim($webhookUrl);
     if ($webhookUrl === '' || $webhookUrl === 'CHANGE_ME') {
+        return '';
+    }
+
+    return $webhookUrl;
+}
+
+function discordHookIsConfigured(): bool
+{
+    if (discordHookWebhookUrl() === '') {
         return false;
     }
 
@@ -294,8 +303,8 @@ function discordHookSendPayload(array $payload): bool
         return false;
     }
 
-    $webhookUrl = getenv('DISCORD_WEBHOOK_VISIT');
-    if ($webhookUrl === false) {
+    $webhookUrl = discordHookWebhookUrl();
+    if ($webhookUrl === '') {
         return false;
     }
 
