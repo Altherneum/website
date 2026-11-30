@@ -8611,7 +8611,8 @@ var musicLinks = [
     },
     {
         "videoID": "zVxS9Jaj32o",
-        "category": "todo",
+        "category": "phonk electro moody",
+        "top": true,
         "title": "Dark Red (Funk Ultra Slowed)"
     },
     {
@@ -9491,7 +9492,8 @@ var musicLinks = [
     },
     {
         "videoID": "PuI8O28VZEM",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "HOMAGE FUNK"
     },
     {
@@ -9556,7 +9558,8 @@ var musicLinks = [
     },
     {
         "videoID": "zHm8GFK0m-E",
-        "category": "phonk electro",
+        "category": "phonk electro hardbass",
+        "top": true,
         "title": "MONTAGEM ALQUIMIA - (Official Music Video)"
     },
     {
@@ -9836,7 +9839,8 @@ var musicLinks = [
     },
     {
         "videoID": "4FQlzQxFEjY",
-        "category": "todo",
+        "category": "phonk electro",
+        "top": true,
         "title": "WITCHERY"
     },
     {
@@ -10101,7 +10105,8 @@ var musicLinks = [
     },
     {
         "videoID": "-nvWnVWOwHE",
-        "category": "todo",
+        "category": "phonk hardbass electro",
+        "top": true,
         "title": "HARPY HARE"
     },
     {
@@ -10312,7 +10317,8 @@ var musicLinks = [
     },
     {
         "videoID": "ILvz5u02bAA",
-        "category": "todo",
+        "category": "phonk classic electro",
+        "top": true,
         "title": "MONTAGEM SILÊNCIO"
     },
     {
@@ -10389,7 +10395,8 @@ var musicLinks = [
     },
     {
         "videoID": "w0W9D3AjQYA",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "Violence is a solution"
     },
     {
@@ -10865,7 +10872,8 @@ var musicLinks = [
     },
     {
         "videoID": "CQZ-XIgyEUg",
-        "category": "todo",
+        "category": "phonk electro hardbass",
+        "top": true,
         "title": "MONTAGEM ALQUIMIA"
     },
     {
@@ -12145,8 +12153,34 @@ var musicLinks = [
     },
     {
         "videoID": "EA8gVeiIboA",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "HARDTEKK PAPA"
+    },
+    {
+        "videoID": "N1out05H4EQ",
+        "category": "phonk hardbass",
+        "top": true
+    },
+    {
+        "videoID": "8G8gUR3rKpA",
+        "category": "phonk hardbass",
+        "top": true
+    },
+    {
+        "videoID": "UOY6vnJJBmg",
+        "category": "phonk hardbass",
+        "top": true
+    },
+    {
+        "videoID": "vAibhAqmlM4",
+        "category": "phonk hardbass",
+        "top": true
+    },
+    {
+        "videoID": "QmFB1PsST84",
+        "category": "phonk hardbass",
+        "top": true
     },
     {
         "videoID": "gti_PQn8fLg",
@@ -12299,7 +12333,8 @@ var musicLinks = [
     },
     {
         "videoID": "C6FgEC3TFns",
-        "category": "todo",
+        "category": "phonk electro hardbass",
+        "top": true,
         "title": "MONTAGEM ALQUIMIA (ULTRA SLOWED)"
     },
     {
@@ -12672,7 +12707,8 @@ var musicLinks = [
     },
     {
         "videoID": "Y2HRMyFpy4E",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "SKORN"
     },
     {
@@ -13803,7 +13839,8 @@ var musicLinks = [
     },
     {
         "videoID": "WaURUkHtCJ0",
-        "category": "todo",
+        "category": "phonk electro trool",
+        "top": true,
         "title": "WA WA WA FUNK (Remix SLOWED)"
     },
     {
@@ -13981,12 +14018,14 @@ var musicLinks = [
     },
     {
         "videoID": "eJdq1IjW87Q",
-        "category": "todo",
+        "category": "phonk electro",
+        "top": true,
         "title": "SEM CONTROLE (Slowed)"
     },
     {
         "videoID": "iUpEsSb0tWI",
-        "category": "todo",
+        "category": "phonk electro",
+        "top": true,
         "title": "SEM CONTROLE (Super Slowed)"
     },
     {
@@ -14158,7 +14197,8 @@ var musicLinks = [
     },
     {
         "videoID": "Gj-gMYkvVvA",
-        "category": "todo",
+        "category": "phonk electro",
+        "top": true,
         "title": "MONTAGEM PEGADORA"
     },
     {
@@ -14287,7 +14327,8 @@ var musicLinks = [
     },
     {
         "videoID": "sDA5BqKxRn4",
-        "category": "todo"
+        "category": "phonk electro",
+        "top": true,
     },
     {
         "videoID": "WNWse0IDsp8",
