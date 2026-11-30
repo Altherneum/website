@@ -8559,7 +8559,8 @@ var musicLinks = [
     },
     {
         "videoID": "L8u_z4AaXRs",
-        "category": "todo",
+        "category": "phonk electro",
+        "top": true,
         "title": "MONTAGEM XONADA"
     },
     {
@@ -9646,7 +9647,8 @@ var musicLinks = [
     },
     {
         "videoID": "P9DLqFd5lmU",
-        "category": "todo",
+        "category": "phonk hardbass",
+        "top": true,
         "title": "ROI Hardstyle (sped up)"
     },
     {
@@ -10325,7 +10327,8 @@ var musicLinks = [
     },
     {
         "videoID": "Wo__M-KVcYQ",
-        "category": "todo",
+        "category": "phonk electro asian",
+        "top": true,
         "title": "YOSHO HAI MONTAGEM"
     },
     {
@@ -11102,7 +11105,8 @@ var musicLinks = [
     },
     {
         "videoID": "tPOdEy523w0",
-        "category": "todo",
+        "category": "phonk slavic hardbass",
+        "top": true,
         "title": "KATYUSHA (SUPER SLOWED)"
     },
     {
@@ -11395,7 +11399,7 @@ var musicLinks = [
     },
     {
         "videoID": "Jpge4mNAl9c",
-        "category": "todo",
+        "category": "classic electro",
         "title": "CHAOS CONSTRUCT"
     },
     {
@@ -14258,7 +14262,8 @@ var musicLinks = [
     },
     {
         "videoID": "q1wK91v0FXI",
-        "category": "todo"
+        "category": "phonk electro hardbass",
+        "top": true,
     },
     {
         "videoID": "R9ESrQ_PvWc",
@@ -14416,7 +14421,8 @@ var musicLinks = [
     },
     {
         "videoID": "3rbnQGFc8fo",
-        "category": "todo"
+        "category": "phonk hardbass trool electro",
+        "top": true,
     },
     {
         "videoID": "BUUqk8ZSftg",
