@@ -53,9 +53,9 @@
 
     // Global rate limit per IP (DDoS protection)
     $clientIp = getClientIdentifier();
-    $maxAttempts = 20;
+    $maxAttempts = 40;
     if(!empty($_SESSION['username']) || !empty($_SESSION['discord_id'])){ // Determine max attempts based on user authentication (classic or Discord)
-        $maxAttempts = 50;
+        $maxAttempts = 100;
     };
     checkRateLimitByIP($pdo, 'global', $maxAttempts, 1);
 
