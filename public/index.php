@@ -6,6 +6,15 @@
         return false;
     }
 
+    // Fichiers statiques manquants sous /src/ ou /uploads/ : .htaccess réécrit
+    // tout vers index.php. Un asset absent (image de film, photo de profil, ...)
+    // ne doit pas passer par la session, la base ni le rate limit, sinon le simple
+    // chargement d'une page riche en images peut épuiser le quota et donner des 429.
+    if (is_string($path) && (str_starts_with($path, '/src/') || str_starts_with($path, '/uploads/'))) {
+        http_response_code(404);
+        exit;
+    }
+
     $sessionPath = "";
     if (is_string($path)) {
         $sessionPath = rtrim($path, '/');
