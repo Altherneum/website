@@ -1694,6 +1694,11 @@ function showSingleFilmByID(filmID, divID) {
             var div = document.createElement("div");
             div.className = "card " + getNote(matchingFilm.note);
 
+            // Même structure que la liste : le CSS applique l'icône de note
+            // via .card>div>img.svg, donc l'image doit être dans un .divlogo.
+            var divlogo = document.createElement("div");
+            divlogo.className = "divlogo";
+
             var imgTop = document.createElement("img");
             imgTop.className = "svg";
 
@@ -1707,7 +1712,8 @@ function showSingleFilmByID(filmID, divID) {
             var text = document.createElement("p");
             text.innerHTML = matchingFilm.description;
 
-            div.appendChild(imgTop);
+            div.appendChild(divlogo);
+            divlogo.appendChild(imgTop);
             div.appendChild(a);
             div.appendChild(img);
             div.appendChild(text);
