@@ -115,6 +115,7 @@
 
     echo '<!DOCTYPE html>' . PHP_EOL;
     echo '<html lang="fr">' . PHP_EOL;
+    $isRealPage = true;
     if ($uri === '' || $uri === 'accueil') {
         $pageFile = $_SERVER['DOCUMENT_ROOT'] . '/src/index/index.php';
         include $_SERVER['DOCUMENT_ROOT'] . '/src/index/head.php';
@@ -127,6 +128,7 @@
         }
         else {
             http_response_code(404);
+            $isRealPage = false;
             $pageFile = $_SERVER['DOCUMENT_ROOT'] . '/src/pages/404/404.html';
         }
     }
@@ -148,16 +150,21 @@
     }
     logSecurityEvent('visit', $visitContext);
 
-    // Notifie le webhook Discord de chaque chargement de page HTML.
-    $discordVisit = [
-        'page_url' => discordHookCurrentPageUrl(),
-        'ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown',
-        'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? '',
-        'referrer' => $_SERVER['HTTP_REFERER'] ?? '',
-        'username' => $_SESSION['username'] ?? '',
-        'discord_username' => $_SESSION['discord_username'] ?? '',
-    ];
-    discordHookNotify($discordVisit);
+    // Notifie le webhook Discord uniquement pour une vraie page HTML.
+    // Les fichiers statiques manquants (images, CSS, JS, favicon...) sont
+    // réécrits vers index.php et finissent en 404 : ils ne doivent pas
+    // générer de notification.
+    if ($isRealPage) {
+        $discordVisit = [
+            'page_url' => discordHookCurrentPageUrl(),
+            'ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown',
+            'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? '',
+            'referrer' => $_SERVER['HTTP_REFERER'] ?? '',
+            'username' => $_SESSION['username'] ?? '',
+            'discord_username' => $_SESSION['discord_username'] ?? '',
+        ];
+        discordHookNotify($discordVisit);
+    }
 ?>
 
 <body>
