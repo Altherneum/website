@@ -1665,7 +1665,12 @@ function getType(){
 }
 
 // Show single film based on imdb ID from URL parameter
-function showSingleFilmByID(filmID) {
+// divID : classe du conteneur de la page (filmsID, seriesID, animesID, ...)
+function showSingleFilmByID(filmID, divID) {
+    if (divID === undefined || divID === null || divID === "") {
+        divID = "filmsID";
+    }
+
     // Filter filmLinks to find the matching film
     var matchingFilm = null;
     for (var link in filmLinks) {
@@ -1677,11 +1682,14 @@ function showSingleFilmByID(filmID) {
     
     if (matchingFilm) {
         // Create a single film card
-        var mainDiv = document.getElementsByClassName("filmsID");
+        var mainDiv = document.getElementsByClassName(divID);
         if (mainDiv[0]) {
             mainDiv[0].innerHTML = ""; // Clear existing content
 
-            document.getElementById("filmh1").style.display = "none";
+            var filmTitle = document.getElementById("filmh1");
+            if (filmTitle !== null) {
+                filmTitle.style.display = "none";
+            }
 
             var div = document.createElement("div");
             div.className = "card " + getNote(matchingFilm.note);
@@ -1709,7 +1717,7 @@ function showSingleFilmByID(filmID) {
     }
     else {
         // Film ID not found in list - display error
-        var mainDiv = document.getElementsByClassName("filmsID");
+        var mainDiv = document.getElementsByClassName(divID);
         if (mainDiv[0]) {
             mainDiv[0].innerHTML = "";
             
@@ -1753,7 +1761,7 @@ async function showFilm(categorie, divID){
     
     // If imdbID is set, show only that specific film
     if (imdbID) {
-        showSingleFilmByID(imdbID);
+        showSingleFilmByID(imdbID, divID);
         return;
     }
 
