@@ -5,13 +5,23 @@ on:
     workflows: ["CI/CD Security Tests"]
     types:
       - completed
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   deploy-tests:
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' }}
+    timeout-minutes: 5
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     steps:
       - name: Send API Request
         run: |
-          curl -f -X GET \
-            https://doc.altherneum.fr/api/deploy
+          # --fail-with-body : la run échoue si /api/deploy renvoie >= 400,
+          # mais le corps de la réponse reste visible dans les logs.
+          # --retry : couvre un redémarrage du conteneur ou un hoquet réseau.
+          curl --silent --show-error --fail-with-body \
+            --retry 3 --retry-delay 5 --retry-connrefused \
+            --max-time 120 \
+            -X GET https://doc.altherneum.fr/api/deploy

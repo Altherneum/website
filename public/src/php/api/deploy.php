@@ -79,15 +79,19 @@ if ($runStatus === 'completed' && $runConclusion === 'success') {
     // - timeout 60 : interrompt la commande si elle reste bloquée (code 124).
     // - safe.directory : autorise Git à utiliser le dépôt monté même si son
     //   propriétaire ne correspond pas à l'utilisateur courant.
+    // - gc.auto=0 : empêche un ramassage automatique qui écrirait encore dans
+    //   .git/objects et échouerait pour les mêmes raisons de permissions.
     // - fetch puis reset --hard : aligne le clone de déploiement sur
     //   origin/main, même si l'historique local a divergé.
     // - 2>&1 : renvoie aussi les erreurs dans la sortie lue par exec().
+    $gitConfig = '-c safe.directory=' . escapeshellarg($repoPath)
+        . ' -c gc.auto=0';
     $command = 'cd ' . escapeshellarg($repoPath) . ' && '
         . 'export HOME=/tmp && '
         . 'export GIT_TERMINAL_PROMPT=0 && '
-        . 'timeout 60 git -c safe.directory=' . escapeshellarg($repoPath)
+        . 'timeout 60 git ' . $gitConfig
         . ' fetch origin ' . escapeshellarg($branch) . ' 2>&1 && '
-        . 'timeout 60 git -c safe.directory=' . escapeshellarg($repoPath)
+        . 'timeout 60 git ' . $gitConfig
         . ' reset --hard ' . escapeshellarg('origin/' . $branch) . ' 2>&1';
 
     // Exécute la commande et récupère sa sortie et son code de retour.
@@ -101,6 +105,27 @@ if ($runStatus === 'completed' && $runConclusion === 'success') {
         echo "❌ Git update failed<hr>";
         echo "Exit code : " . htmlspecialchars((string) $exitCode) . "<br>";
         echo nl2br(htmlspecialchars(implode("\n", $output)));
+
+        // Erreur vue quand un `git pull` lancé en root sur le VPS a créé des
+        // objets appartenant à root : apache ne peut plus écrire dans
+        // .git/objects. L'action GitHub ne peut pas corriger les permissions
+        // du serveur, on affiche donc la marche à suivre.
+        $permissionError = false;
+        foreach ($output as $line) {
+            $lineLower = strtolower($line);
+            if (strpos($lineLower, 'insufficient permission') !== false
+                || strpos($lineLower, 'permission denied') !== false
+                || strpos($lineLower, 'failed to write object') !== false) {
+                $permissionError = true;
+            }
+        }
+
+        if ($permissionError) {
+            echo "<hr>Le dépôt n'est pas inscriptible par l'utilisateur apache.<br>";
+            echo "Sur le VPS, redémarrer le conteneur remet les fichiers à apache :<br>";
+            echo "<code>sudo make restart-service SERVICE=php-site</code><br>";
+            echo "Puis relancer le déploiement.";
+        }
         exit;
     }
 } else {

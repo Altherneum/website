@@ -10,8 +10,11 @@ on:
 jobs:
   deploy-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Send API Request
         run: |
-          curl -f -X GET \
-            https://doc.altherneum.fr/api/deploy
+          curl --silent --show-error --fail-with-body \
+            --retry 3 --retry-delay 5 --retry-connrefused \
+            --max-time 120 \
+            -X GET https://doc.altherneum.fr/api/deploy

@@ -41,6 +41,18 @@ start.sh
 ## Tests automatiques
 [./.github/workflows/ci.yml](/.github/workflows/ci.yml)
 
+## Déploiement automatique
+- [./.github/workflows/ci.yml](/.github/workflows/ci.yml) lance les tests de sécurité
+- [./.github/workflows/deploy.yml](/.github/workflows/deploy.yml) appelle `https://doc.altherneum.fr/api/deploy` quand la CI réussit
+  - `curl --fail-with-body` : la run échoue si l'API répond `>= 400`, le corps de la réponse reste dans les logs
+- [./public/src/php/api/deploy.php](/public/src/php/api/deploy.php) :
+  - vérifie que la dernière run `ci.yml` de `main` est terminée avec succès
+  - `git fetch origin main` puis `git reset --hard origin/main` dans le dépôt monté
+- Le dépôt monté doit appartenir à l'utilisateur `apache` du conteneur : `/api/deploy` tourne sous cet utilisateur
+  - un `git pull` lancé en `root` dans le dépôt crée des objets que `apache` ne peut plus modifier
+  - erreur associée : `insufficient permission for adding an object to repository database`
+  - côté `docker-server`, `make php-site-src` exécute Git dans le conteneur en `apache` ; un `make restart-service SERVICE=php-site` remet les fichiers à `apache`
+
 ## Notification Discord des visites
 - Variables `.env` :
   - `DISCORD_WEBHOOK_VISIT` : URL du webhook Discord (vide = désactivé)
