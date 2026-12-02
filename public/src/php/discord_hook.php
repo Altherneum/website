@@ -296,14 +296,16 @@ function discordHookBuildFields(array $visit): array
     return array_slice($fields, 0, 25);
 }
 
-// Envoie le message au webhook Discord. Retourne true si Discord a accepté.
-function discordHookSendPayload(array $payload): bool
+// Envoie un payload a une URL de webhook donnee. Retourne true si Discord a accepte.
+// Utilise par les visites (DISCORD_WEBHOOK_VISIT) et par media-refresh
+// (DISCORD_WEBHOOK_MEDIA).
+function discordHookSendPayloadTo(string $webhookUrl, array $payload): bool
 {
     if (!function_exists('curl_init')) {
         return false;
     }
 
-    $webhookUrl = discordHookWebhookUrl();
+    $webhookUrl = trim($webhookUrl);
     if ($webhookUrl === '') {
         return false;
     }
@@ -347,6 +349,12 @@ function discordHookSendPayload(array $payload): bool
     }
 
     return false;
+}
+
+// Envoie le message de visite au webhook DISCORD_WEBHOOK_VISIT.
+function discordHookSendPayload(array $payload): bool
+{
+    return discordHookSendPayloadTo(discordHookWebhookUrl(), $payload);
 }
 
 // Convertit une couleur RGB (0-255) en entier attendu par Discord.

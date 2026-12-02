@@ -69,7 +69,9 @@
     // plusieurs fois par visite (chargement, envoi periodique, clics) et ne doit
     // pas consommer le quota des pages, sinon les visites normales finissent en 429.
     // Il possede sa propre limite dediee dans src/php/api/data.php.
-    if ($lowerUri !== 'api/data') {
+    // /api/search est aussi exclu : il est appele a chaque frappe dans la barre de
+    // recherche et n'ecrit rien en base.
+    if ($lowerUri !== 'api/data' && $lowerUri !== 'api/search') {
         $clientIp = getClientIdentifier();
         $maxAttempts = 40;
         if(!empty($_SESSION['username']) || !empty($_SESSION['discord_id'])){ // Determine max attempts based on user authentication (classic or Discord)
@@ -80,12 +82,17 @@
 
     // Route API (case-insensitive, file-based routing)
     if (str_starts_with($lowerUri, 'api')) {
-        logSecurityEvent('api_visit', ['url' => $uri]);
         $userId = null;
         if(isset($_SESSION['id'])){
             $userId = (int)$_SESSION['id'];
         }
-        trackViewAPI($pdo, $uri, $userId); //Increment SQL view counter
+
+        // La recherche est appelee tres souvent : on evite de polluer les logs
+        // et le compteur de vues pour chaque frappe clavier.
+        if ($lowerUri !== 'api/search') {
+            logSecurityEvent('api_visit', ['url' => $uri]);
+            trackViewAPI($pdo, $uri, $userId); //Increment SQL view counter
+        }
 
         $route = ltrim(str_replace('api', '', $lowerUri), '/');
         if ($route === '') {

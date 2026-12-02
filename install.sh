@@ -225,6 +225,40 @@ install_db() {
     fi
 }
 
+# Rafraichit les listes media (titres, miniatures, statuts YouTube) toutes les heures.
+install_media_cron() {
+    local repo_dir
+    repo_dir=$(pwd)
+
+    local php_path
+    php_path=$(command -v php)
+
+    local cron_line="0 * * * * cd $repo_dir && $php_path public/src/php/media-refresh.php >> $repo_dir/logs/media-refresh.log 2>&1"
+
+    if [ -n "$GITHUB_ACTIONS" ] || [ -n "$CI" ]; then
+        return
+    fi
+
+    if ! command -v crontab >/dev/null 2>&1; then
+        echo "crontab introuvable, ajoute manuellement cette ligne :"
+        echo "  $cron_line"
+        return
+    fi
+
+    mkdir -p "$repo_dir/logs"
+
+    local current
+    current=$(crontab -l 2>/dev/null || true)
+    current=$(printf '%s\n' "$current" | grep -v 'media-refresh.php' || true)
+
+    {
+        printf '%s\n' "$current"
+        printf '%s\n' "$cron_line"
+    } | sed '/^$/d' | crontab -
+
+    echo "Cron installe : rafraichissement des listes media toutes les heures"
+}
+
 # Main
 load_env
 detect_os
@@ -233,6 +267,7 @@ install_mariadb
 configure_php
 init_mariadb
 install_db
+install_media_cron
 
 echo ""
 echo "Installation complete!"

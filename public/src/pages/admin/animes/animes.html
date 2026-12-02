@@ -1,16 +1,4 @@
-<link rel="stylesheet" href="/src/css/film.css">
-
-
-<div style="min-width:95%;" class="films">
-    <h1 id="filmh1">Animés</h1>
-    <a class="returnlink" href="" onclick="window.location.href = window.location.pathname; return false;">Retourner sur la liste complète</a>
-    <div class="animesID">
-    </div>
-</div>
-
-
-<script src="/src/js/film.js"></script>
-<script src="/src/js/auto-scroll.js"></script>
-<script>
-    showFilm("animes", "animesID");
-</script>
+<?php
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/src/php/media.php';
+    mediaRenderFilmPage('animes', 'animesID', 'Animés');
+?>

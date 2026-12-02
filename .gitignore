@@ -1,6 +1,5 @@
 .env
-logs/security.log
-logs/php.log
+logs/
 nohup.out
 */uploads/*/*
 backup/*

@@ -235,3 +235,16 @@ div:has(> div > input[type="range"]) {
         box-shadow: var(--box-shadow-all-inset-main-color-big);
     }
 }
+#logoHolder button.copied,
+#logoHolder button.copyFailed {
+    animation: copyFeedback 0.25s ease;
+}
+
+@keyframes copyFeedback {
+    from {
+        transform: scale(0.8);
+    }
+    to {
+        transform: scale(1);
+    }
+}

@@ -1,7 +1,66 @@
 window.addEventListener('DOMContentLoaded', () => {
     console.log('settings.js loaded');
+    syncMediaSettingsCookies();
     loadSettingsSwitch();
 });
+
+// Reglages lus aussi par le PHP : ils sont recopies en cookie.
+// YouTubeLoop sert aux liens "ouvrir sur YouTube" construits par media/cards.php.
+var mediaSettingsCookies = ["YoutubeShuffle", "IndividualsVids", "PlayListVideoAmount", "YouTubeLoop"];
+
+function setSettingCookie(name, value) {
+    var expires = new Date();
+    expires.setFullYear(expires.getFullYear() + 1);
+    document.cookie = name + "=" + encodeURIComponent(value) + "; path=/; expires=" + expires.toUTCString() + "; SameSite=Lax";
+}
+
+function getSettingCookie(name) {
+    var parts = document.cookie.split(";");
+    for (var index = 0; index < parts.length; index++) {
+        var part = parts[index].trim();
+        if (part.indexOf(name + "=") === 0) {
+            return decodeURIComponent(part.substring(name.length + 1));
+        }
+    }
+    return null;
+}
+
+function setPlayListVideoAmount(value) {
+    localStorage.setItem("PlayListVideoAmount", value);
+    setSettingCookie("PlayListVideoAmount", value);
+}
+
+function isMediaPage() {
+    var path = window.location.pathname;
+    if (path.indexOf("/admin/music") === 0) {
+        return true;
+    }
+    if (path.indexOf("/admin/video") === 0) {
+        return true;
+    }
+    return false;
+}
+
+function syncMediaSettingsCookies() {
+    var changed = false;
+
+    for (var index = 0; index < mediaSettingsCookies.length; index++) {
+        var name = mediaSettingsCookies[index];
+        var stored = localStorage.getItem(name);
+        if (stored === null) {
+            continue;
+        }
+        if (getSettingCookie(name) !== stored) {
+            setSettingCookie(name, stored);
+            changed = true;
+        }
+    }
+
+    if (changed === true && isMediaPage() === true && sessionStorage.getItem("mediaSettingsSynced") !== "1") {
+        sessionStorage.setItem("mediaSettingsSynced", "1");
+        window.location.reload();
+    }
+}
 
 function resetLocalStorage() {
     localStorage.clear();
@@ -17,20 +76,12 @@ function SwitchYTIndividualsVids() {
     Switcher("IndividualsVids");
 }
 
-function SwitchGranted() {
-    Switcher("Granted");
-}
-
 function SwitchYouTubeLoop() {
     Switcher("YouTubeLoop");
 }
 
 function SwitchYoutubeShuffle() {
     Switcher("YoutubeShuffle");
-}
-
-function SwitchYoutubeTitleSaving() {
-    Switcher("YoutubeTitleSaving");
 }
 
 function SwitchOpenAllChapter() {
@@ -68,6 +119,17 @@ function Switcher(name) {
     var checkbox = document.getElementById(name);
     var state = checkbox.checked;
     localStorage.setItem(name, state);
+
+    // Certains reglages sont relus cote serveur : on les copie en cookie.
+    if (name === "YoutubeShuffle" || name === "IndividualsVids" || name === "YouTubeLoop") {
+        setSettingCookie(name, state);
+    }
+
+    // Met a jour les liens "ouvrir sur YouTube" deja affiches, sans reload.
+    if (name === "YouTubeLoop" && typeof updateYoutubeOpenLinks === "function") {
+        updateYoutubeOpenLinks();
+    }
+
     console.log("set " + name + " to " + state)
     setSwitch(name, null);
 }
@@ -82,20 +144,21 @@ function setSwitch(name, defaultTrue) {
     if(state === undefined || state === null){
         if (defaultTrue) {
             checkbox.indeterminate = true;
-            checkbox.className += "defaultTrue";
+            checkbox.classList.add("defaultTrue");
         }
         if (!defaultTrue) {
             checkbox.indeterminate = true;
-            checkbox.className += "defaultFalse";
+            checkbox.classList.add("defaultFalse");
         }
     }
     else {
-        checkbox.className -= "defaultFalse";
-        checkbox.className -= "defaultTrue";
+        // classList.remove : "className -= ..." produisait la classe "NaN".
+        checkbox.classList.remove("defaultFalse");
+        checkbox.classList.remove("defaultTrue");
         if (state === 'true') {
             checkbox.checked = true;
         }
-        else if (state === false) {
+        else if (state === 'false') {
             checkbox.checked = false;
         }
     }
@@ -118,10 +181,8 @@ function setInputValue(name, defaultValue) {
 }
 
 function loadSettingsSwitch() {
-    setSwitch("Granted", false);
     setSwitch("YouTubeLoop", false);
     setSwitch("YoutubeShuffle", true);
-    setSwitch("YoutubeTitleSaving", false);
     setInputValue("PlayListVideoAmount", 20);
     setInputValue("YouTubeVideoDelay", 20);
     setSwitch("IndividualsVids", true);

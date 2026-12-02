@@ -4,6 +4,32 @@ var showMore = false;
 
 var lastResult = [];
 
+// Suggestions affichees quand la barre de recherche est vide.
+// Anciennement dans searchbar-list.js, fusionne ici car le fichier etait trop petit.
+var tagList = ["Compte", "IP", "Queryable", "Google", "Cours", "URL", "Network", "Github", "CMD", ".gg", "Discord", "OpSec", "Crypto", "OS", "Outils", "ReadMe", "RSS", "XML", "Windows", "Web", "IA", "Linux", "Repo", "Jeux", "Admin", "Développement", "://", "video", "music", "film", "anime", "serie"];
+
+// Retourne maxSize tags au hasard (sans doublon), ou toute la liste si maxSize < 1.
+function getTagList(maxSize){
+    var tagListReturned = [];
+
+    if (maxSize >= 1) {
+        var id = 0;
+        while (id < maxSize) {
+            var random = Math.floor(Math.random() * tagList.length);
+
+            if (!tagListReturned.includes(tagList[random])) {
+                tagListReturned.push(tagList[random]);
+                id++;
+            }
+        }
+    }
+    else {
+        tagListReturned = tagList;
+    }
+
+    return tagListReturned;
+}
+
 function keyup(event, inputBoxParam) {
     var code = event.charCode || event.keyCode;
 
@@ -16,9 +42,16 @@ function keyup(event, inputBoxParam) {
     getResult(input);
 }
 
+var lastQuery = "";
+
 async function getResult(query) {
+    lastQuery = query;
+
     if (query.length > 0) {
-        var result = checkIfInputMatchLink(query).then(result => {
+        checkIfInputMatchLink(query).then(function (result) {
+            if (lastQuery !== query) {
+                return;
+            }
 
             console.log("SearchBar : " + query + " : " + result.length + " resultat !");
 
@@ -80,118 +113,32 @@ function AddShowMoreButton(PrevQuery) {
 }
 
 async function checkIfInputMatchLink(query) {
-    let result = [];
-    var queryListed = query.split(" ");
-    var counter = 0;
+    var url = "/api/search?q=" + encodeURIComponent(query);
 
-    for (link in links) {
-        let resultTemp = compareLinks(link, queryListed);
-        if (resultTemp !== null) {
-            if(counter <= 100){
-                result[counter] = resultTemp;
-                counter++;
-            }
-            else{ break; }
+    try {
+        var response = await fetch(url);
+
+        if (!response.ok) {
+            console.error("SearchBar : " + response.status + " : " + response.statusText);
+            return [];
         }
+
+        var data = await response.json();
+
+        if (Array.isArray(data)) {
+            return data;
+        }
+
+        return [];
     }
-
-    return result;
-}
-
-function mergeYouTubeTitles(musicListMerge, song, video, film){
-    for (link in musicListMerge) {
-        let linked = musicListMerge[link];
-        let htmlOffline = "";
-
-        var linkText = "";
-        if(linked.text !== undefined){
-            linkText = linked.text;
-        }
-
-        let url;
-        let icon;
-        if(song === true){
-            url = "music";
-            icon = "youtube-music"
-        }
-        else if(video === true){
-            url = "video";
-            icon = "youtube";
-        }else if(film === true){
-            if(linked.category != undefined) {
-                url = linked.category;
-            }
-            icon = "film"
-        }
-
-        if(linked.title !== undefined && (song === true || video === true)){
-            object = {
-                href: "/admin/" + url + htmlOffline + "?videoid=" + linked.videoID,
-                tag: linked.category,
-                title: linked.title,
-                text: linkText,
-                svg: "/src/assets/svg/trademark/" + icon + ".svg",
-            };
-
-            links.push(object);
-        }
-        else if (linked.title !== undefined && film === true){
-            object = {
-                href: "/admin/" + url + htmlOffline + "?imdb=" + linked.filmID,
-                tag: linked.category,
-                title: linked.title,
-                svg: "/src/assets/svg/" + icon + ".svg",
-            };
-
-            links.push(object);
-        }
+    catch (error) {
+        console.error(error);
+        return [];
     }
 }
 
-function compareLinks(linkID, queryListed) {
-    var linkTitle = links[linkID].title;
-    var linkText = "";
-    if(links[linkID].text !== undefined){
-        linkText = links[linkID].text;
-    }
-    var linkHref = links[linkID].href;
-    var linkHrefTrim = links[linkID].href.replace(".html", "");
-    var linkHrefTrimBis = links[linkID].href.replace("https://", "");
-    var linkTag = links[linkID].tag;
-    var linkSVG = links[linkID].svg;
-
-    let matchAll = true;
-
-    for (singleQuery in queryListed) {
-        let match = compareStringToLink(queryListed[singleQuery], linkTitle, linkText, linkHrefTrimBis, linkTag, singleQuery);
-        if (!match) {
-            matchAll = false;
-        }
-    }
-
-    if (matchAll) {
-        if(linkTag.toLowerCase().includes("queryable")){
-            return { "href": linkHrefTrim, "svg": linkSVG, "tag": linkTag, "title": linkTitle, "text": linkText, "query": queryListed.slice(1), "queryURL": links[linkID].queryURL};
-        }
-
-        return { "href": linkHrefTrim, "svg": linkSVG, "tag": linkTag, "title": linkTitle, "text": linkText };
-    }
-    return null;
-}
-
-function compareStringToLink(input, linkTitle, linkText, linkHrefTrim, linkTag, queryNumber) {
-    let lowerCaseQuery = input.toLowerCase();
-
-    if (linkTitle.toLowerCase().includes(lowerCaseQuery) 
-        || linkHrefTrim.toLowerCase().includes(lowerCaseQuery) 
-        || linkTag.toLowerCase().includes(lowerCaseQuery) 
-        || linkText.toLowerCase().includes(lowerCaseQuery) 
-        || (linkTag.toLowerCase().includes("queryable") && queryNumber >= 1)) {
-        return true;
-    }
-    else {
-        return false;
-    }
+function compareArrays(a, b) {
+    return JSON.stringify(a) === JSON.stringify(b);
 }
 
 function showTips() {
@@ -217,10 +164,6 @@ function isTipsOpen() {
     }
     return false;
 }
-
-const compareArrays = (a, b) => {
-    return JSON.stringify(a) === JSON.stringify(b);
-};
 
 function showSearchbarResult(result) {
     const resultsBox = document.getElementById("result-box");
@@ -336,11 +279,11 @@ function closeSearchBar() {
 //Target Search bar with shortcut Shift+F
 let keysPressed = {};
 
-document.addEventListener('keydown', (event) => {
+document.addEventListener('keydown', function (event) {
     keysPressed[event.key] = true;
 });
 
-document.addEventListener('keyup', (event) => {
+document.addEventListener('keyup', function (event) {
     keysPressed[event.key] = '';
     if (event.key == "Tab") {
         if (!document.getElementById("searchbar").contains(event.target)) {

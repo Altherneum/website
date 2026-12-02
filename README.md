@@ -49,6 +49,37 @@ start.sh
   - au premier envoi de données du visiteur (`/api/data`, `source=page_load`), avec l'empreinte (fingerprint)
 - Les envois périodiques de `/api/data` sont ignorés pour respecter la limite Discord (~30 messages/minute)
 
+## Listes média (musique, vidéo, films, liens)
+- Les listes sont stockées en JSON dans [./public/src/data](/public/src/data) :
+  - `music.json`, `video.json`, `films.json`, `links.json`
+- Le rendu est fait côté serveur par [./public/src/php/media.php](/public/src/php/media.php)
+  - Le code est réparti dans [./public/src/php/media/](/public/src/php/media/) (`data.php`, `categories.php`, `cards.php`, `automix.php`, `pages.php`, `search.php`)
+- Réglages appliqués au rendu (cookies synchronisés depuis la page de réglages) :
+  - `YoutubeShuffle` : mélanger ou non les cartes (`true` par défaut)
+  - `IndividualsVids` : afficher les vidéos seules, ou uniquement les Auto Mix (`true` par défaut)
+  - `PlayListVideoAmount` : nombre de vidéos par Auto Mix (`20` par défaut)
+  - `YouTubeLoop` : boucler la lecture (`false` par défaut)
+    - lecteur intégré et liens « ouvrir sur YouTube » sont mis à jour sans recharger la page
+    - une vidéo seule n'est bouclée que si l'URL contient aussi `playlist=<videoID>` (règle YouTube)
+    - les Shorts s'ouvrent sur `/shorts/<id>` (sans `/shorts/`, YouTube renvoie une 404)
+- La recherche utilise `/api/search?q=` ([./public/src/php/api/search.php](/public/src/php/api/search.php))
+### Rafraîchissement YouTube
+- [./public/src/php/media-refresh.php](/public/src/php/media-refresh.php) met à jour `title`, `thumbnail`, `status` et `checkedAt`
+  - `title` : titre renvoyé par YouTube (jamais `text`, qui est le titre maintenu à la main)
+  - `thumbnail` : URL de la miniature YouTube
+  - `status` : `400`, `401`, `403` ou `404` si la vidéo est indisponible (absent si elle fonctionne)
+  - `checkedAt` : date du dernier contrôle, une entrée est revérifiée après 24 h
+- Lancer manuellement :
+  - `php public/src/php/media-refresh.php` : seulement les entrées de plus de 24 h
+  - `php public/src/php/media-refresh.php --force` : toutes les entrées
+  - `php public/src/php/media-refresh.php --limit=10 --dry-run` : test sans écriture
+- Cron installé par `install.sh` (toutes les heures) :
+  - `0 * * * * cd <repo> && php public/src/php/media-refresh.php >> logs/media-refresh.log 2>&1`
+- Webhook Discord (optionnel) : `DISCORD_WEBHOOK_MEDIA` dans `.env`
+  - envoie un message si des `videoID` sont en double ou si YouTube répond `400`
+  - vide = notifications désactivées
+  - le même jeu d'anomalies n'est notifié qu'une fois
+
 
 ## Comment le site marche
 ### Index.php

@@ -1,7 +1,11 @@
 <?php
+// Charge un fichier .env dans l'environnement du processus.
 function loadEnv($path) {
     if (!file_exists($path)) {
-        echo "<p>.env file not found</p>";
+        // En CLI (cron), on reste silencieux : pas de HTML dans les logs.
+        if (PHP_SAPI !== 'cli') {
+            echo "<p>.env file not found</p>";
+        }
         return;
     }
 
@@ -32,4 +36,8 @@ function loadEnv($path) {
     }
 }
 
-loadEnv($_SERVER['DOCUMENT_ROOT'] . '/../.env');
+// Le site charge son .env automatiquement a l'inclusion.
+// En CLI, l'appelant fournit le chemin (voir media-refresh.php).
+if (isset($_SERVER['DOCUMENT_ROOT']) && $_SERVER['DOCUMENT_ROOT'] !== '') {
+    loadEnv($_SERVER['DOCUMENT_ROOT'] . '/../.env');
+}
