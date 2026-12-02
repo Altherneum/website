@@ -31,7 +31,7 @@ function getTagList(maxSize){
 }
 
 // Delai (en ms) avant de lancer la recherche apres la derniere frappe.
-var searchDebounceDelay = 150;
+var searchDebounceDelay = 100;
 var searchDebounceTimer = null;
 
 function keyup(event, inputBoxParam) {
