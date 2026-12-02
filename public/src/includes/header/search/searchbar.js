@@ -30,6 +30,10 @@ function getTagList(maxSize){
     return tagListReturned;
 }
 
+// Delai (en ms) avant de lancer la recherche apres la derniere frappe.
+var searchDebounceDelay = 150;
+var searchDebounceTimer = null;
+
 function keyup(event, inputBoxParam) {
     var code = event.charCode || event.keyCode;
 
@@ -39,7 +43,31 @@ function keyup(event, inputBoxParam) {
 
     const inputBox = document.getElementById("input-box");
     let input = inputBox.value;
-    getResult(input);
+    scheduleSearch(input);
+}
+
+// Attend que l'utilisateur arrete de taper avant de lancer getResult.
+// Chaque nouvelle frappe relance le delai, ce qui evite une requete par lettre.
+function scheduleSearch(query) {
+    cancelScheduledSearch();
+
+    // Une recherche vide ne fait aucune requete : on peut l'executer tout de suite.
+    if (query.length === 0) {
+        getResult(query);
+        return;
+    }
+
+    searchDebounceTimer = setTimeout(function () {
+        searchDebounceTimer = null;
+        getResult(query);
+    }, searchDebounceDelay);
+}
+
+function cancelScheduledSearch() {
+    if (searchDebounceTimer !== null) {
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = null;
+    }
 }
 
 var lastQuery = "";
@@ -203,6 +231,7 @@ function showSearchbarResult(result) {
 }
 
 function clearAllSearchBar() {
+    cancelScheduledSearch();
     clearSearchBarResult();
     clearInputSearchBar();
     clearSearchBarResultHTML();
