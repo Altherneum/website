@@ -76,12 +76,13 @@ function mediaRenderMediaPage($videoType) {
 
     $mediaMenuButtons = mediaRenderMenuButtons($videoType);
 
+    // Les pages media contiennent des milliers de cartes : les scripts sont chargés avant elles pour que les boutons soient utilisables des le debut du rendu, sans attendre la fin du chargement de la page
     echo '<link rel="stylesheet" href="/src/css/youtubeEmbed.css">';
-    include $_SERVER['DOCUMENT_ROOT'] . '/src/includes/partials/youtubeEmbed.html';
     echo '<script src="/src/js/youtubeEmbed.js"></script>';
     echo '<script src="/src/js/settings.js"></script>';
     echo '<script src="/src/js/auto-scroll.js"></script>';
     echo '<script>setVideoScreenLocking();</script>';
+    include $_SERVER['DOCUMENT_ROOT'] . '/src/includes/partials/youtubeEmbed.html';
 }
 
 // Carte d'un film : titre, affiche et description.

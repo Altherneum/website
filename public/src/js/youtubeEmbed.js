@@ -654,6 +654,13 @@ async function setVideoScreenLocking() {
     }
 }
 
-// Sur les pages media, les liens sont deja dans le DOM (partial inclus avant
-// ce script). Sur les autres pages, l'appel ne trouve aucun lien : sans effet.
-updateYoutubeOpenLinks();
+// Le script est charge tot, avant les cartes, pour rester utilisable pendant
+// le rendu des pages media volumineuses. Les liens n'existent donc pas encore
+// a l'execution : on attend la fin du DOM. Sur les autres pages, l'appel ne
+// trouve aucun lien : sans effet.
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateYoutubeOpenLinks);
+}
+else {
+    updateYoutubeOpenLinks();
+}
