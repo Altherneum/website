@@ -1,0 +1,46 @@
+<link rel="stylesheet" href="/src/pages/outils/preview-phone/preview-phone.css">
+
+<div id="preview-phone">
+    <h1>Preview téléphone</h1>
+    <p>Comparaison du rendu du site sur un écran de téléphone : avant avec <code>device-width</code>, après avec le viewport forcé à <code>1280 px</code>.</p>
+
+    <div id="preview-phone-infos">
+        <p>Fenêtre actuelle : <span id="preview-phone-info-fenetre"></span></p>
+        <p>Écran : <span id="preview-phone-info-ecran"></span></p>
+        <p>Viewport (meta) : <span id="preview-phone-info-viewport"></span></p>
+        <p>Ratio de pixels : <span id="preview-phone-info-ratio"></span></p>
+    </div>
+
+    <div id="preview-phone-choix">
+        <label for="preview-phone-largeur">Largeur du téléphone :</label>
+        <select id="preview-phone-largeur">
+            <option value="360">360 px</option>
+            <option value="390" selected>390 px</option>
+            <option value="412">412 px</option>
+            <option value="430">430 px</option>
+            <option value="500">500 px</option>
+            <option value="600">600 px</option>
+            <option value="700">700 px</option>
+            <option value="800">800 px</option>
+        </select>
+    </div>
+
+    <div id="preview-phone-comparaison">
+        <div class="preview-phone-colonne">
+            <h2>Avant : viewport device-width</h2>
+            <div class="preview-phone-cadre" id="preview-phone-cadre-avant">
+                <iframe src="/" title="Rendu mobile avec device-width"></iframe>
+            </div>
+        </div>
+        <div class="preview-phone-colonne">
+            <h2>Test : viewport 1280 px</h2>
+            <div class="preview-phone-cadre" id="preview-phone-cadre-1280">
+                <iframe src="/" title="Rendu mobile avec viewport 1280"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <p class="preview-phone-note">Le cadre « 1280 px » rend la page en 1280 px de large puis la réduit pour tenir dans l'écran du téléphone, comme le fait un vrai mobile avec <code>width=1280</code>.</p>
+</div>
+
+<script src="/src/pages/outils/preview-phone/preview-phone.js"></script>

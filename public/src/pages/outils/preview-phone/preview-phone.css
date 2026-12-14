@@ -1,0 +1,71 @@
+#preview-phone {
+    max-width: 100%;
+}
+
+#preview-phone h1 {
+    margin-bottom: 12px;
+}
+
+#preview-phone-infos {
+    margin-top: 16px;
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 2px solid var(--main-color);
+    border-radius: 16px;
+    background-color: var(--main-color-transparent);
+}
+
+#preview-phone-infos p {
+    display: block;
+    line-height: 1.6;
+}
+
+#preview-phone-choix {
+    margin-bottom: 16px;
+}
+
+#preview-phone-choix select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--main-color);
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+#preview-phone-comparaison {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.preview-phone-colonne {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.preview-phone-colonne h2 {
+    font-size: 16px;
+    text-align: center;
+}
+
+.preview-phone-cadre {
+    overflow: hidden;
+    border: 8px solid var(--text-color);
+    border-radius: 40px;
+}
+
+.preview-phone-cadre iframe {
+    display: block;
+    border: 0;
+    transform-origin: top left;
+}
+
+.preview-phone-note {
+    margin-top: 16px;
+    color: var(--link-color);
+}

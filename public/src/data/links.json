@@ -263,6 +263,12 @@
             "svg": "/src/assets/svg/ip.svg"
         },
         {
+            "href": "/outils/preview-phone",
+            "tag": "Outils URL Web Téléphone Mobile Preview",
+            "title": "Preview téléphone (viewport 1280 px)",
+            "svg": "/src/assets/svg/telephone.svg"
+        },
+        {
             "href": "/outils/noise",
             "tag": "Outils",
             "title": "TV-noise",
