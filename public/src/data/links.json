@@ -258,7 +258,7 @@
         },
         {
             "href": "/outils/logger",
-            "tag": "Outils Web Network IP",
+            "tag": "OpSec Outils Web Network IP",
             "title": "IP v4 v6 logger & browser scan",
             "svg": "/src/assets/svg/ip.svg"
         },
@@ -809,12 +809,6 @@
             "tag": "URL Cours Web ://",
             "title": "Wikipedia.org Schéma d'URI",
             "svg": "/src/assets/svg/link.svg"
-        },
-        {
-            "href": "/outils/logger",
-            "svg": "/src/assets/svg/ip.svg",
-            "tag": "OpSec Outils Network IP Web",
-            "title": "Outils IP & UserAgent"
         },
         {
             "href": "https://openvpn.net/",
