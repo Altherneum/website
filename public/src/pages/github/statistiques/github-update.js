@@ -1,5 +1,5 @@
 (async function () {
-    await getUpdate("Altherneum.github.io");
+    await getUpdate("website");
 })();
 
 async function getUpdate(repoName) {

@@ -59,6 +59,9 @@
                 <hr>
                 <a href="/github/bot"><img src="/src/assets/svg/trademark/repo.svg" class="svg" alt="">Bot (Discord)</a>
                 <a href="/github/server"><img src="/src/assets/svg/trademark/repo.svg" class="svg" alt="">Server</a>
+                <hr>
+                <a href="/github/docker-server"><img src="/src/assets/svg/trademark/repo.svg" class="svg" alt="">Docker server</a>
+                <a href="/github/website"><img src="/src/assets/svg/trademark/repo.svg" class="svg" alt="">Website</a>
             </div>
         </div>
     </div>

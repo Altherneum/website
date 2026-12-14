@@ -1,10 +1,12 @@
 (async function () {
     await getCommits(3, ".github");
     await getCommits(3, "bot");
-    await getCommits(3, "Altherneum.github.io");
-    await getCommits(3, "server");
     await getCommits(3, "plugin");
     await getCommits(3, "resourcePack");
+    await getCommits(3, "docker-server");
+    await getCommits(3, "website");
+    await getCommits(3, "Altherneum.github.io");
+    await getCommits(3, "server");
 })();
 
 async function getCommits(amount, repoName) {
