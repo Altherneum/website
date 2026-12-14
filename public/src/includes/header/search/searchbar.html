@@ -2,7 +2,7 @@
     <link rel="stylesheet" href="/src/includes/header/search/searchbar.css">
 
     <div id="search-box">
-        <input tabindex="0" type="text" id="input-box" placeholder="🔍     ⬆ Shift + F" autocomplete="on" onkeyup="keyup(event, this)">
+        <input tabindex="0" type="text" id="input-box" placeholder="🔍     ⬆ Shift + F" autocomplete="on" oninput="inputChanged(event, this)" onkeyup="keyup(event, this)">
         <div id="close-search" tabindex="0" onclick="closeSearchBar()" onkeypress="closeSearchBar()">
             <img src="/src/assets/svg/cross.svg" class="svg" alt="">
         </div>

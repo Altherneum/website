@@ -34,16 +34,20 @@ function getTagList(maxSize){
 var searchDebounceDelay = 100;
 var searchDebounceTimer = null;
 
+// L'evenement "input" couvre la frappe, le collage, le glisser-deposer,
+// l'autocompletion et les methodes de saisie (IME). "keyup" ne se declenche
+// pas lors d'un collage via le menu contextuel, d'ou la recherche figee.
+function inputChanged(event, inputBoxParam) {
+    scheduleSearch(inputBoxParam.value);
+}
+
 function keyup(event, inputBoxParam) {
     var code = event.charCode || event.keyCode;
 
     if (code == 27) {
         inputBoxParam.value = '';
+        scheduleSearch('');
     }
-
-    const inputBox = document.getElementById("input-box");
-    let input = inputBox.value;
-    scheduleSearch(input);
 }
 
 // Attend que l'utilisateur arrete de taper avant de lancer getResult.
