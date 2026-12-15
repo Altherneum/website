@@ -30,9 +30,6 @@
 }
 
 #plate{
-    max-width: calc(75vw / var(--echelle, 1));
-    overflow: auto;
-    max-height: calc(75vh / var(--echelle, 1));
     user-select: none;
     margin: 64px;
     margin-top: 16px;
