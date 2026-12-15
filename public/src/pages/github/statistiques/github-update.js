@@ -38,13 +38,26 @@ async function getUpdate(repoName) {
 
     document.getElementById("author-image").src = avatarGatherValue;
 
-    var deployment = await gather('https://api.github.com/repos/Altherneum/' + repoName + '/deployments');
-    var deploymentID = await getValue(deployment[0], "id");
+    var ciStatus = await getWorkflowStatus(repoName, "ci.yml");
+    var deployStatus = await getWorkflowStatus(repoName, "deploy.yml");
 
-    var deploymentStatus = await gather('https://api.github.com/repos/Altherneum/' + repoName + '/deployments/' + deploymentID + '/statuses');
-    var deploymentStatusState = await getValue(deploymentStatus[0], "state");
-    var deploymentStatusUrl = await getValue(deploymentStatus[0], "log_url");
+    var status = document.getElementById("status");
+    status.href = "https://github.com/Altherneum/" + repoName + "/actions";
+    status.textContent = "⭕ Build : CI " + ciStatus + " | Deploy " + deployStatus;
+}
 
-    document.getElementById("status").href = deploymentStatusUrl;
-    document.getElementById("status").textContent = "⭕ Build : " + deploymentStatusState;
+async function getWorkflowStatus(repoName, workflowFile) {
+    var response = await gather('https://api.github.com/repos/Altherneum/' + repoName + '/actions/workflows/' + workflowFile + '/runs?per_page=1');
+    var runs = getValue(response, "workflow_runs");
+    if (!runs || runs.length === 0) {
+        return "unknown";
+    }
+
+    var run = runs[0];
+    var state = getValue(run, "status");
+    var conclusion = getValue(run, "conclusion");
+    if (conclusion) {
+        state = conclusion;
+    }
+    return state;
 }
