@@ -1,4 +1,5 @@
 :root.light {
+    color-scheme: only light;
     --background-color: rgb(255, 255, 255);
     --background-color-R: 255;
     --background-color-G: 255;
@@ -82,6 +83,12 @@
 
 :root.light .svg {
     filter: invert(0) !important;
+}
+
+/* Empêche le mode sombre forcé de Brave d'inverser les icônes SVG :
+   seul le filtre CSS du thème doit décider de leur couleur */
+.svg {
+    color-scheme: only light;
 }
 
 body {

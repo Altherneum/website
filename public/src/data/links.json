@@ -269,6 +269,12 @@
             "svg": "/src/assets/svg/telephone.svg"
         },
         {
+            "href": "/outils/debug",
+            "tag": "Outils Debug Téléphone Mobile Navigateur Diagnostic",
+            "title": "Diagnostic navigateur (thème, SVG, stockage local)",
+            "svg": "/src/assets/svg/console.svg"
+        },
+        {
             "href": "/outils/noise",
             "tag": "Outils",
             "title": "TV-noise",
