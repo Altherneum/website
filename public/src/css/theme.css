@@ -80,6 +80,10 @@
     filter: invert(1);
 }
 
+:root.light .svg {
+    filter: invert(0);
+}
+
 body {
     background-color: var(--background-color);
 }
