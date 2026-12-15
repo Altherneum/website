@@ -5,7 +5,7 @@
     --background-color-B: 255;
     --background-color-transparent: rgb(255, 255, 255, 0.25);
     --main-color: rgb(145, 145, 145);
-    --main-color-transparent: rgba(215, 215, 230, 0.5);
+    --main-color-transparent: rgba(215, 215, 230, 0.25);
     --text-color: rgb(30, 30, 30);
     --link-color: rgb(175, 175, 175);
     --second-default: rgba(0, 0, 0, 0.75);
