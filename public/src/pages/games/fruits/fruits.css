@@ -1,7 +1,7 @@
 :root {
-    --border-size: calc(100vw / (var(--zoom)*50));
-    --props-width: calc(100vw / var(--zoom));
-    --props-height: calc(100vh / var(--zoom));
+    --border-size: calc(calc(100vw / var(--echelle, 1)) / (var(--zoom)*50));
+    --props-width: calc(calc(100vw / var(--echelle, 1)) / var(--zoom));
+    --props-height: calc(calc(100vh / var(--echelle, 1)) / var(--zoom));
     --zoom: 10;
 
     user-select: none;
@@ -32,8 +32,8 @@
 
 #fruits {
     background-color: var(--background-color);
-    height: 100vh;
-    width: 100vw;
+    height: calc(100vh / var(--echelle, 1));
+    width: calc(100vw / var(--echelle, 1));
 }
 
 .props {
@@ -81,15 +81,15 @@
     position: absolute;
     display: flex;
 
-    top: 10vh;
-    left: 5vw;
-    right: 5vw;
-    bottom: 5vh;
+    top: calc(10vh / var(--echelle, 1));
+    left: calc(5vw / var(--echelle, 1));
+    right: calc(5vw / var(--echelle, 1));
+    bottom: calc(5vh / var(--echelle, 1));
 
     background-color: var(--main-color-transparent);
 
-    max-height: 85vh;
-    max-width: 90vw;
+    max-height: calc(85vh / var(--echelle, 1));
+    max-width: calc(90vw / var(--echelle, 1));
 }
 
 #container>#left,
@@ -126,7 +126,7 @@
 
 #container-props {
     position: absolute;
-    top: 10vh;
+    top: calc(10vh / var(--echelle, 1));
     bottom: 0;
     left: 0;
     right: 0;

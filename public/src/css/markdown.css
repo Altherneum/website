@@ -277,10 +277,10 @@
         display: none;
         position: fixed;
 
-        top: 0vh;
-        bottom: 0vh;
-        left: 0vw;
-        right: 0vw;
+        top: calc(0vh / var(--echelle, 1));
+        bottom: calc(0vh / var(--echelle, 1));
+        left: calc(0vw / var(--echelle, 1));
+        right: calc(0vw / var(--echelle, 1));
 
         z-index: 1005;
 
@@ -307,10 +307,10 @@
 
 @media screen and (min-width: 1440px) {
     #anchorList {
-        top: 20vh;
-        max-height: 75vh;
-        min-width: 15vw;
-        max-width: 20vw;
+        top: calc(20vh / var(--echelle, 1));
+        max-height: calc(75vh / var(--echelle, 1));
+        min-width: calc(15vw / var(--echelle, 1));
+        max-width: calc(20vw / var(--echelle, 1));
         display: grid;
     }
 

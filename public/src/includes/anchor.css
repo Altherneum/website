@@ -48,12 +48,12 @@
 }
 
 #scroll-up {
-    margin-top: 2.5vh !important;
-    margin-bottom: 2.5vh !important;
+    margin-top: calc(2.5vh / var(--echelle, 1)) !important;
+    margin-bottom: calc(2.5vh / var(--echelle, 1)) !important;
 }
 
 #scroll-down{
-    margin-bottom: 2.5vh !important;
+    margin-bottom: calc(2.5vh / var(--echelle, 1)) !important;
 }
 
 #date{

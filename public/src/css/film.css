@@ -25,7 +25,7 @@
     padding: 25px;
     margin: 10px;
 
-    width: 17vw;
+    width: calc(17vw / var(--echelle, 1));
     overflow-x: auto;
 
     -webkit-backdrop-filter: var(--blur);
@@ -39,12 +39,12 @@
 
 .films>div>div>img {
     width: 100%;
-    max-height: 60vh;
+    max-height: calc(60vh / var(--echelle, 1));
 
     border-radius: 10%;
 
-    padding-top: 2vh;
-    padding-bottom: 2vh;
+    padding-top: calc(2vh / var(--echelle, 1));
+    padding-bottom: calc(2vh / var(--echelle, 1));
 }
 
 .films>div>div>div.divlogo {
@@ -120,11 +120,4 @@
 
 .card.zero>div>img.svg {
     content: url(/src/assets/svg/warning.svg);
-}
-
-/*CSS mobile une seule carte par rangé 100%*/
-@media screen and (max-width: 1024px) {
-    .films>div>div {
-        width: 75%;
-    }
 }

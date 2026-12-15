@@ -5,10 +5,10 @@
 }
 
 #rsa>#console>#rsa-console-holder{
-    min-width: 75vw;
-    max-width: 75vw;
-    min-height: 40vh;
-    max-height: 40vh;
+    min-width: calc(75vw / var(--echelle, 1));
+    max-width: calc(75vw / var(--echelle, 1));
+    min-height: calc(40vh / var(--echelle, 1));
+    max-height: calc(40vh / var(--echelle, 1));
 
     border-style: solid;
     border-radius: 20px;

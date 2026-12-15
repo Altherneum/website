@@ -1,6 +1,6 @@
 #loading {
-    max-width: 10vw;
-    margin: 10vw;
+    max-width: calc(10vw / var(--echelle, 1));
+    margin: calc(10vw / var(--echelle, 1));
 
     animation-name: rotate;
     animation-duration: 0.35s;

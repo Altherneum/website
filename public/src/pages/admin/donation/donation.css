@@ -53,16 +53,7 @@
     padding-right: 25px;
 }
 
-@media screen and (max-width: 1024px) {
-    #donation>.holder>.card {
-        max-width: 95%;
-        width: 90%;
-    }
-}
-
-@media screen and (min-width: 1024px) {
-    #donation>.holder>.card {
-        max-width: 40%;
-        width: fit-content;
-    }
+#donation>.holder>.card {
+    max-width: 40%;
+    width: fit-content;
 }

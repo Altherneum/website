@@ -14,7 +14,7 @@ br.padding{
     border-color: var(--text-color);
     border-style: solid;
     border-width: 3px;
-    max-width:30vw;
+    max-width:calc(30vw / var(--echelle, 1));
 }
 
 #welcome>#title>* {
@@ -27,7 +27,7 @@ br.padding{
 }
 
 #opensource>:first-child {
-    max-width: 35vw;
+    max-width: calc(35vw / var(--echelle, 1));
     padding-right: 15px;
     border-radius: 32px;
 }

@@ -23,8 +23,8 @@
 
     gap: 16px;
 
-    max-width: 40vw;
-    min-width: 20vw;
+    max-width: calc(40vw / var(--echelle, 1));
+    min-width: calc(20vw / var(--echelle, 1));
 
     -webkit-backdrop-filter: var(--blur);
     backdrop-filter: var(--blur);
