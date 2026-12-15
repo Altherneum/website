@@ -60,14 +60,35 @@
     text-decoration: none;
 }
 
-#github-update>div>#author-image,
-#github-update>div>div {
-    display: inline-block;
-    vertical-align: middle;
-    max-width: 95%;
+@media screen and (max-width: 700px) {
+    #github-update>div>#author-image {
+        display: flex;
+        margin-right: auto;
+        margin-left: auto;
+
+        margin-bottom: 20px;
+    }
+
+    #github-update>div>#author-image,
+    #github-update>div>div {
+        display: block;
+    }
+
+    #github-update {
+    }
 }
 
-#github-update>div>div>* {
-    display: inline-block;
-    padding-right: 15px;
+@media screen and (min-width: 700px) {
+
+    #github-update>div>#author-image,
+    #github-update>div>div {
+        display: inline-block;
+        vertical-align: middle;
+        max-width: 95%;
+    }
+
+    #github-update>div>div>* {
+        display: inline-block;
+        padding-right: 15px;
+    }
 }

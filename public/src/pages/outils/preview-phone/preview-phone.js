@@ -15,9 +15,6 @@ function showPreviewPhoneInfos() {
     setText('preview-phone-info-ecran', screen.width + ' x ' + screen.height + ' px');
     setText('preview-phone-info-ratio', String(window.devicePixelRatio));
 
-    var echelle = getComputedStyle(document.documentElement).getPropertyValue('--echelle');
-    setText('preview-phone-info-echelle', echelle.trim());
-
     var viewportMeta = document.querySelector('meta[name="viewport"]');
     if (viewportMeta === null) {
         setText('preview-phone-info-viewport', 'absent');

@@ -9,8 +9,8 @@
     padding-top: 50px;
     padding-bottom: 25px;
 
-    max-width: calc(90vw / var(--echelle, 1));
-    font-size: calc(7.5vw / var(--echelle, 1));
+    max-width: 90vw;
+    font-size: 7.5vw;
     font-weight: bolder;
 
     display: flex;
@@ -21,8 +21,8 @@
 }
 
 .contact>img {
-    margin-bottom: calc(5vh / var(--echelle, 1));
-    margin-top: calc(5vh / var(--echelle, 1));
+    margin-bottom: 5vh;
+    margin-top: 5vh;
 
     max-width: 75%;
 

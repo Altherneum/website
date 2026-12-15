@@ -14,6 +14,6 @@
 }
 
 #erreur>img {
-    padding-top: calc(5vh / var(--echelle, 1));
-    width: calc(25vw / var(--echelle, 1));
+    padding-top: 5vh;
+    width: 25vw;
 }

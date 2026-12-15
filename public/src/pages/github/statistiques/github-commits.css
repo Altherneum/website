@@ -96,13 +96,13 @@
 }
 
 .github-commits>div:not(:first-child)>:nth-child(2) {
-    min-width: calc(5vw / var(--echelle, 1));
-    max-width: calc(5vw / var(--echelle, 1));
+    min-width: 5vw;
+    max-width: 5vw;
 }
 
 .github-commits>div:not(:first-child)>:nth-child(3) {
-    min-width: calc(7vw / var(--echelle, 1));
-    max-width: calc(7vw / var(--echelle, 1));overflow: hidden;
+    min-width: 7vw;
+    max-width: 7vw;overflow: hidden;
 }
 
 .github-commits>div:not(:first-child)>:nth-child(4) {
@@ -118,3 +118,17 @@
     padding: 5px;
 }
 
+@media screen and (max-width: 425px) {
+    .github-commits>div:not(:first-child)>:nth-child(2) {
+        min-width: 10vw;
+        max-width: 15vw;
+    }
+
+    .github-commits>div:not(:first-child)>:nth-child(4) {
+        display: none;
+    }
+
+    .github-commits>div:not(:first-child)>:nth-child(5) {
+        display: none;
+    }
+}

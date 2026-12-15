@@ -66,8 +66,8 @@
     border-width: 3px;
     border-radius: 16px;
 
-    min-width: calc(20vw / var(--echelle, 1));
-    min-height: calc(15vh / var(--echelle, 1));
+    min-width: 20vw;
+    min-height: 15vh;
 
     margin: 5px;
     margin-bottom: 12px;

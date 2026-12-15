@@ -4,8 +4,8 @@ footer {
 
     width: 100%;
 
-    padding-bottom: calc(2.5vh / var(--echelle, 1));
-    padding-top: calc(2.5vh / var(--echelle, 1));
+    padding-bottom: 2.5vh;
+    padding-top: 2.5vh;
 
     z-index: 989;
 

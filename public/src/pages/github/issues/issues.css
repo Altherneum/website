@@ -2,7 +2,7 @@
 
 #github_issue>.repo {
     width: 100%;
-    max-height: calc(75vh / var(--echelle, 1));
+    max-height: 75vh;
     overflow-y: auto;
 
     border-style: solid;
@@ -45,10 +45,10 @@
 
 #github_issue>.repo>.issues>.issue {
     display: inline-block;
-    margin: calc(1vw / var(--echelle, 1));
+    margin: 1vw;
     padding: 10px;
-    max-width: calc(70vw / var(--echelle, 1));
-    max-height: calc(70vh / var(--echelle, 1));
+    max-width: 70vw;
+    max-height: 70vh;
     overflow-x: auto;
 
     border-style: solid;

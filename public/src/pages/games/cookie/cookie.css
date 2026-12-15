@@ -95,7 +95,7 @@ h1 {
 
     margin: 25px;
 
-    width: calc(20vw / var(--echelle, 1));
+    width: 20vw;
 }
 
 .bonus:hover img {

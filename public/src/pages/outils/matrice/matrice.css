@@ -27,7 +27,7 @@
     }
 
     100% {
-        transform: translateY(calc(100vh / var(--echelle, 1)));
+        transform: translateY(100vh);
         opacity: 1;
     }
 }

@@ -247,7 +247,7 @@ const rssFeed = `<?xml version="1.0" encoding="UTF-8"?>
 var div = document.createElement("div");
 var textarea = document.createElement("textarea");
 textarea.textContent = rssFeed;
-textarea.style = "width:calc(70vw / var(--echelle, 1));height:calc(50vh / var(--echelle, 1));color:var(--text-color);background-color:var(--main-color)";
+textarea.style = "width:70vw;height:50vh;color:var(--text-color);background-color:var(--main-color)";
 textarea.spellcheck = false;
 div.appendChild(textarea);
 

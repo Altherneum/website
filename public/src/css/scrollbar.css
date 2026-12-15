@@ -7,8 +7,8 @@
 }
 
 ::-webkit-scrollbar-track {
-    margin-top: calc(0vh / var(--echelle, 1));
-    margin-bottom: calc(0vh / var(--echelle, 1));
+    margin-top: 0vh;
+    margin-bottom: 0vh;
 }
 
 /*Barre de select*/

@@ -79,14 +79,14 @@ a.cardTitle{
 
 @media screen and (max-width: 1800px) {
     .subnav-content {
-        max-height: calc(50vh / var(--echelle, 1));
+        max-height: 50vh;
 
         overflow-y: auto;
         padding-right: 50px;
         padding-left: 50px;
 
-        left: calc(7.5vw / var(--echelle, 1));
-        right: calc(7.5vw / var(--echelle, 1));
+        left: 7.5vw;
+        right: 7.5vw;
 
         border-radius: 16px;
     }
@@ -109,7 +109,16 @@ a.cardTitle{
     }
 }
 
-div.cardUI {
-    margin-left: 10px;
-    margin-right: 150px;
+@media screen and (min-width: 1024px) {
+    div.cardUI {
+        margin-left: 10px;
+        margin-right: 150px;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    div.cardUI {
+        margin-left: 10px;
+        margin-right: 10px;
+    }
 }

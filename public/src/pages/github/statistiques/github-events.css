@@ -92,14 +92,14 @@
 }
 
 #github-events>div>:nth-child(2) {
-    min-width: calc(6vw / var(--echelle, 1));
-    max-width: calc(10vw / var(--echelle, 1));
+    min-width: 6vw;
+    max-width: 10vw;
     overflow: hidden;
 }
 
 #github-events>div>:nth-child(3) {
-    min-width: calc(5vw / var(--echelle, 1));
-    max-width: calc(10vw / var(--echelle, 1));
+    min-width: 5vw;
+    max-width: 10vw;
     overflow: hidden;
 }
 
@@ -107,3 +107,13 @@
     max-width: 55px;
 }
 
+@media screen and (max-width: 425px) {
+    #github-events>div>:nth-child(2) {
+        min-width: 10vw;
+        max-width: 15vw;
+    }
+
+    #github-events>div>:nth-child(4) {
+        display: none;
+    }
+}

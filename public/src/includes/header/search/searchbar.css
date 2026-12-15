@@ -69,7 +69,7 @@ a.cardTitle{
 #result-box{
     display: none;
     position: absolute;
-    max-height: calc(60vh / var(--echelle, 1));
+    max-height: 60vh;
     overflow-y: auto;
     overflow-x: clip;
     flex-wrap: nowrap;

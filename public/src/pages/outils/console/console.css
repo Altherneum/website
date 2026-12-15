@@ -1,5 +1,5 @@
 #console{
-    max-width: calc(70vw / var(--echelle, 1));
+    max-width: 70vw;
     margin: 50px;
 }
 
@@ -32,7 +32,7 @@
 
 #console-body{
     overflow-x: auto;
-    max-height: calc(20vh / var(--echelle, 1));
+    max-height: 20vh;
     width: 100%;
 
     padding: 16px;

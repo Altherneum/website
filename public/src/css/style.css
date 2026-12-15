@@ -1,8 +1,9 @@
-:root {
-    --echelle: 1;
+html {
+    min-width: 1280px;
 }
 
 body {
+    min-width: 1280px;
     position: relative;
     overflow-x: clip;
     margin: 0;
@@ -10,6 +11,12 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
+}
+
+@media screen and (max-width: 1024px) {
+    body {
+        position: absolute;
+    }
 }
 
 p {
@@ -58,7 +65,7 @@ textarea {
     max-width: 85%;
 
     min-height: 100px;
-    max-height: calc(70vh / var(--echelle, 1));
+    max-height: 70vh;
 
     border-color: var(--main-color);
     border-width: 2px;

@@ -117,13 +117,13 @@ div:has(> div > input[type="range"]) {
 }
 
 .menu>div>button>p.background-clip {
-    font-size: calc(1vw / var(--echelle, 1));
+    font-size: 1vw;
 }
 
 .background-clip {
     color: var(--text-color);
     font-weight: bolder;
-    font-size: calc(5vw / var(--echelle, 1));
+    font-size: 5vw;
     font-family: Arial;
     max-width: 100%;
     -webkit-text-stroke-width: 3px;
@@ -213,8 +213,17 @@ div:has(> div > input[type="range"]) {
     animation-direction: alternate-reverse;
 }
 
-.youtubeEmbed>.videoholder>.card {
-    width: 300px;
+@media screen and (max-width: 1024px) {
+    .youtubeEmbed>.videoholder>.card {
+        width: 80%;
+        height: 100%;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .youtubeEmbed>.videoholder>.card {
+        width: 300px;
+    }
 }
 
 @keyframes topAnimation {

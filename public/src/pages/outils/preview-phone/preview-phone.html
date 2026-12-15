@@ -2,13 +2,12 @@
 
 <div id="preview-phone">
     <h1>Preview téléphone</h1>
-    <p>Rendu du site sur un écran de téléphone : la page est mise en page sur une largeur virtuelle de <code>1280 px</code> puis réduite via CSS (<code>zoom</code> et variable <code>--echelle</code>) pour tenir dans la largeur, sans débordement horizontal.</p>
+    <p>Rendu du site sur un écran de téléphone avec le viewport normal (<code>device-width</code>) et le fix CSS <code>min-width: 1280px</code> sur <code>html</code> et <code>body</code>.</p>
 
     <div id="preview-phone-infos">
         <p>Fenêtre actuelle : <span id="preview-phone-info-fenetre"></span></p>
         <p>Écran : <span id="preview-phone-info-ecran"></span></p>
         <p>Viewport (meta) : <span id="preview-phone-info-viewport"></span></p>
-        <p>Échelle CSS : <span id="preview-phone-info-echelle"></span></p>
         <p>Ratio de pixels : <span id="preview-phone-info-ratio"></span></p>
     </div>
 
@@ -28,20 +27,20 @@
 
     <div id="preview-phone-comparaison">
         <div class="preview-phone-colonne">
-            <h2>Mobile : zoom CSS (largeur réelle)</h2>
+            <h2>Réel : largeur du téléphone (débordement horizontal)</h2>
             <div class="preview-phone-cadre" id="preview-phone-cadre-avant">
-                <iframe src="/" title="Rendu mobile avec zoom CSS"></iframe>
+                <iframe src="/" title="Rendu à la largeur réelle du téléphone"></iframe>
             </div>
         </div>
         <div class="preview-phone-colonne">
-            <h2>Référence : layout 1280 px réduit</h2>
+            <h2>Vue complète : 1280 px réduit</h2>
             <div class="preview-phone-cadre" id="preview-phone-cadre-1280">
                 <iframe src="/" title="Rendu 1280 px réduit"></iframe>
             </div>
         </div>
     </div>
 
-    <p class="preview-phone-note">Le cadre « Mobile » charge le site à la largeur réelle du téléphone et applique le zoom CSS automatique du site, sans scroll horizontal. Le cadre « Référence » rend la page en 1280 px puis la réduit pour comparer.</p>
+    <p class="preview-phone-note">Le cadre « Réel » rend la page à la largeur réelle du téléphone avec le fix CSS <code>min-width: 1280px</code> (le contenu déborde et défile horizontalement). Le cadre « Vue complète » rend la page en 1280 px puis la réduit pour voir toute la largeur d'un coup.</p>
 </div>
 
 <script src="/src/pages/outils/preview-phone/preview-phone.js"></script>
