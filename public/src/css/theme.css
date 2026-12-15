@@ -81,7 +81,7 @@
 }
 
 :root.light .svg {
-    filter: invert(0);
+    filter: invert(0) !important;
 }
 
 body {

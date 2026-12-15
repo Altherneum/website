@@ -11,49 +11,62 @@ function setTheme(themeName) {
 
 function toggleBackgroundGride(){
     let body = document.body.classList;
-    if(localStorage.getItem("BackgroundGride") !== "false"){
+    try {
+        if(localStorage.getItem("BackgroundGride") !== "false"){
+            body.add("gride");
+        }
+        else{
+            body.remove("gride");
+        }
+    } catch (error) {
         body.add("gride");
-    }
-    else{
-        body.remove("gride");
     }
 }
 
 function toggleTheme() {
-    if (localStorage.getItem("theme") === "dark") {
-        setTheme("dark");
-    }
-    else if (localStorage.getItem("theme") === "day") {
-        setTheme("day");
-    }
-    else if (localStorage.getItem("theme") === "light") {
-        setTheme("light");
-    }
-
-    else {
-        const systemSettingDark = window.matchMedia("(prefers-color-scheme: dark)");
-        if (systemSettingDark) {
+    try {
+        if (localStorage.getItem("theme") === "dark") {
             setTheme("dark");
-            console.log("Default color scheme : Dark");
         }
-        else {
+        else if (localStorage.getItem("theme") === "day") {
+            setTheme("day");
+        }
+        else if (localStorage.getItem("theme") === "light") {
             setTheme("light");
-            console.log("Default color scheme : Light");
         }
+
+        else {
+            const systemSettingDark = window.matchMedia("(prefers-color-scheme: dark)");
+            if (systemSettingDark) {
+                setTheme("dark");
+                console.log("Default color scheme : Dark");
+            }
+            else {
+                setTheme("light");
+                console.log("Default color scheme : Light");
+            }
+        }
+    } catch (error) {
+        setTheme("dark");
     }
 }
 
 function changeTheme() {
-    if (localStorage.getItem("theme") === "day") {
+    try {
+        if (localStorage.getItem("theme") === "day") {
+            setTheme("dark");
+        }
+        else if (localStorage.getItem("theme") === "dark") {
+            setTheme("light");
+        }
+        else if (localStorage.getItem("theme") === "light") {
+            setTheme("day");
+        }
+        else { setTheme("dark"); }
+    } catch (error) {
         setTheme("dark");
+        console.warn("erreur ; theme par défaut ajouté !")
     }
-    else if (localStorage.getItem("theme") === "dark") {
-        setTheme("light");
-    }
-    else if (localStorage.getItem("theme") === "light") {
-        setTheme("day");
-    }
-    else { setTheme("dark"); }
 }
 
 async function setIconTheme() {
