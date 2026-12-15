@@ -234,6 +234,19 @@ function renderOpenGraph(string $title, string $route, string $description, stri
     }
 
     $html .= '    <script type="application/ld+json">' . $structuredDataJson . '</script>' . PHP_EOL;
+    // Collecte des erreurs JavaScript de la page, affichées ensuite par
+    // /outils/debug : sans console (téléphone), c'est le seul moyen de savoir
+    // quel script a échoué.
+    $html .= '    <script>' . PHP_EOL;
+    $html .= '        window.__jsErrors = [];' . PHP_EOL;
+    $html .= '        window.addEventListener("error", function (event) {' . PHP_EOL;
+    $html .= '            if (typeof event.message === "string" && event.message !== "") {' . PHP_EOL;
+    $html .= '                window.__jsErrors.push(event.message + " (" + event.filename + ":" + event.lineno + ")");' . PHP_EOL;
+    $html .= '            }' . PHP_EOL;
+    $html .= '        });' . PHP_EOL;
+    $html .= '    </script>' . PHP_EOL;
+    // à supprimer plus tard, car juste pour débug un téléphone sans SVG color et theme
+    // du coup une fois fix supprimer la balise script en entier (tout entre les deux blocks de commentaire)
     $html .= '</head>' . PHP_EOL;
 
     return $html;

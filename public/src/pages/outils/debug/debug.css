@@ -1,0 +1,83 @@
+#debug {
+    max-width: 100%;
+    /* Le body n'a pas de couleur de texte : sans ça les spans des lignes
+       héritent du noir par défaut et deviennent illisibles sur fond sombre */
+    color: var(--text-color);
+}
+
+#debug h1 {
+    margin-bottom: 12px;
+}
+
+#debug .note {
+    margin-bottom: 16px;
+    color: var(--link-color);
+}
+
+#debug-verdict {
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 2px solid var(--main-color);
+    border-radius: 16px;
+    background-color: var(--main-color-transparent);
+}
+
+#debug-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.debug-ligne {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: var(--main-color-transparent);
+}
+
+.debug-nom {
+    min-width: 240px;
+    font-weight: bold;
+}
+
+.debug-valeur {
+    overflow-wrap: anywhere;
+}
+
+.debug-ok {
+    color: rgb(120, 220, 120);
+}
+
+.debug-ko {
+    color: rgb(240, 120, 120);
+}
+
+/* Sur fond blanc les deux couleurs ci-dessus manquent de contraste */
+:root.light .debug-ok {
+    color: rgb(20, 120, 20);
+}
+
+:root.light .debug-ko {
+    color: rgb(180, 30, 30);
+}
+
+#debug-erreurs {
+    overflow-wrap: anywhere;
+}
+
+#debug-recharger {
+    display: block;
+    margin-top: 16px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--main-color);
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.debug-bloc {
+    margin-top: 24px;
+}
