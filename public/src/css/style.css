@@ -1,4 +1,9 @@
+html {
+    min-width: 1280px;
+}
+
 body {
+    min-width: 1280px;
     position: relative;
     overflow-x: clip;
     margin: 0;
