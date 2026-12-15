@@ -17,10 +17,8 @@
 
 ![Last commit](https://img.shields.io/github/last-commit/Altherneum/website?color=red)
 
-![Release](https://img.shields.io/github/v/release/Altherneum/website?color=red)
-![Release date](https://img.shields.io/github/release-date/Altherneum/website)
-![Action workflow](https://img.shields.io/github/actions/workflow/status/Altherneum/website/maven.yml?color=red)
-![Download](https://img.shields.io/github/downloads/Altherneum/website/total?color=red)
+![Action workflow](https://img.shields.io/github/actions/workflow/status/Altherneum/website/deploy.yml?color=red&label=deploy.yml)
+![Action workflow](https://img.shields.io/github/actions/workflow/status/Altherneum/website/ci.yml?color=red&label=ci.yml)
 
 ![Repo stars](https://img.shields.io/github/stars/Altherneum/website?color=red&style=badge)
 ![Contributors](https://img.shields.io/github/contributors/Altherneum/website?color=red)
