@@ -216,7 +216,7 @@ function renderOpenGraph(string $title, string $route, string $description, stri
 
     $html = '<head>' . PHP_EOL;
     $html .= '    <meta charset="UTF-8">' . PHP_EOL;
-    $html .= '    <meta name="viewport" content="width=1280, initial-scale=1">' . PHP_EOL;
+    $html .= '    <meta name="viewport" content="width=1280">' . PHP_EOL;
     $html .= '    <title>' . escapeOpenGraphText($title) . '</title>' . PHP_EOL;
     $html .= '    <meta name="description" content="' . escapeOpenGraphText($pageDescription) . '">' . PHP_EOL;
     $html .= '    <link rel="canonical" href="' . escapeOpenGraphText($url) . '">' . PHP_EOL;
