@@ -72,8 +72,9 @@
             rgb(255, 165, 35) 70%);
 }
 
-:root.dark .svg,
 :root.default-theme .svg,
+:root .svg,
+:root.dark .svg,
 :root.day .svg,
 :root.transparent .svg {
     filter: invert(1);
