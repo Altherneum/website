@@ -37,11 +37,11 @@
     output.appendChild(cursor);
 
     var lineIndex = 0;
-    var baseLineDelay = 180;
-    var randomLineDelay = 140;
+    var baseLineDelay = 100;
+    var randomLineDelay = 70;
     var extraDelayChance = 0.30;
-    var extraDelayMin = 250;
-    var extraDelayMax = 700;
+    var extraDelayMin = 120;
+    var extraDelayMax = 300;
 
     function appendLine(line) {
         output.insertBefore(document.createTextNode(line + "\n"), cursor);
@@ -65,5 +65,5 @@
         setTimeout(displayNextLine, getNextLineDelay());
     }
 
-    setTimeout(displayNextLine, 400);
+    setTimeout(displayNextLine, 300);
 })();
