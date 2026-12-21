@@ -1,3 +1,13 @@
+@font-face {
+    font-family: "Fastfetch Nerd Font";
+    src:
+        local("JetBrainsMono Nerd Font Mono"),
+        url("/src/assets/font/JetBrainsMonoNerdFontMono-Regular.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 #fastfetch-page {
     display: flex;
     flex-direction: column;
@@ -69,7 +79,7 @@
     overflow-x: auto;
 
     color: #7dff9a;
-    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", "FiraCode Nerd Font", "DejaVu Sans Mono", "Courier New", monospace;
+    font-family: "Fastfetch Nerd Font", "JetBrainsMono Nerd Font Mono", "JetBrainsMono Nerd Font", "Symbols Nerd Font", "FiraCode Nerd Font", "DejaVu Sans Mono", "Courier New", monospace;
     font-size: clamp(9px, 1vw, 15px);
     line-height: 1.14;
     letter-spacing: 0.02em;
