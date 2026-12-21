@@ -281,6 +281,12 @@
             "svg": "/src/assets/svg/tv2.svg"
         },
         {
+            "href": "/outils/fastfetch",
+            "tag": "Outils URL",
+            "title": "Fastfetch rétro (affichage ligne par ligne)",
+            "svg": "/src/assets/svg/tv2.svg"
+        },
+        {
             "href": "/admin/contact",
             "tag": "Admin",
             "title": "Contacter l'administrateur du projet",

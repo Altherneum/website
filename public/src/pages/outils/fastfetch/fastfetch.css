@@ -1,0 +1,310 @@
+#fastfetch-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    padding-bottom: 120px;
+}
+
+#fastfetch-monitor {
+    position: relative;
+    width: min(1180px, 92vw);
+    padding: 28px 28px 20px 28px;
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 30%),
+        linear-gradient(160deg, #c9bda4 0%, #b0a38a 48%, #8d816b 100%);
+
+    border: 3px solid #6e6452;
+    border-radius: 34px 34px 44px 44px;
+
+    box-shadow:
+        inset 0 3px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -8px 16px rgba(0, 0, 0, 0.35),
+        0 24px 50px rgba(0, 0, 0, 0.55);
+}
+
+#fastfetch-screen-frame {
+    padding: 16px;
+    background: linear-gradient(145deg, #2a2a2a 0%, #111111 55%, #050505 100%);
+    border: 2px solid #3d3d3d;
+    border-radius: 30px;
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.12),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.8);
+}
+
+#fastfetch-screen {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 420px;
+    padding: 28px 34px;
+
+    background:
+        radial-gradient(ellipse at 50% 45%, #102a17 0%, #07120b 55%, #020503 100%);
+
+    border: 5px solid #000000;
+    border-radius: 7% / 11%;
+
+    box-shadow:
+        inset 0 0 70px rgba(0, 0, 0, 0.95),
+        inset 0 0 24px rgba(90, 255, 140, 0.16),
+        0 0 26px rgba(90, 255, 140, 0.08);
+
+    animation: fastfetch-screen-flicker 5s infinite;
+}
+
+#fastfetch-output {
+    position: relative;
+    z-index: 1;
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    width: 100%;
+    overflow-x: auto;
+
+    color: #7dff9a;
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", "FiraCode Nerd Font", "DejaVu Sans Mono", "Courier New", monospace;
+    font-size: clamp(9px, 1vw, 15px);
+    line-height: 1.14;
+    letter-spacing: 0.02em;
+    white-space: pre;
+    tab-size: 4;
+
+    text-shadow:
+        0 0 4px rgba(125, 255, 154, 0.75),
+        0 0 12px rgba(125, 255, 154, 0.35);
+}
+
+#fastfetch-cursor {
+    display: inline-block;
+    width: 0.62em;
+    height: 1.02em;
+    margin-left: 1px;
+    vertical-align: text-bottom;
+    background-color: #7dff9a;
+    box-shadow: 0 0 8px rgba(125, 255, 154, 0.85);
+    animation: fastfetch-cursor-blink 1s steps(1) infinite;
+}
+
+#fastfetch-scanlines,
+#fastfetch-vignette,
+#fastfetch-glare,
+#fastfetch-rollbar,
+#fastfetch-noise {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#fastfetch-scanlines {
+    z-index: 2;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.30) 3px,
+        rgba(0, 0, 0, 0.30) 4px
+    );
+    mix-blend-mode: multiply;
+}
+
+#fastfetch-vignette {
+    z-index: 3;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0) 48%,
+        rgba(0, 0, 0, 0.38) 76%,
+        rgba(0, 0, 0, 0.82) 100%
+    );
+}
+
+#fastfetch-glare {
+    z-index: 4;
+    background:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 18%, rgba(255, 255, 255, 0) 36%);
+}
+
+#fastfetch-rollbar {
+    z-index: 5;
+    inset: auto 0 auto 0;
+    height: 22%;
+    background: linear-gradient(
+        to bottom,
+        rgba(125, 255, 154, 0) 0%,
+        rgba(125, 255, 154, 0.07) 50%,
+        rgba(125, 255, 154, 0) 100%
+    );
+    animation: fastfetch-rollbar 7s linear infinite;
+}
+
+#fastfetch-noise {
+    z-index: 6;
+    background-image: url("/src/assets/image/noise-color.png");
+    background-size: 180px 180px;
+    opacity: 0.05;
+    mix-blend-mode: screen;
+    animation: fastfetch-noise 0.35s steps(2) infinite;
+}
+
+#fastfetch-bezel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding: 0 8px;
+}
+
+#fastfetch-brand {
+    padding: 4px 12px;
+    color: #4c4436;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    border-bottom: 2px solid rgba(76, 68, 54, 0.5);
+}
+
+#fastfetch-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.fastfetch-knob {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle at 35% 30%, #6b6252 0%, #26221b 70%);
+    border: 2px solid #4a4337;
+    border-radius: 50%;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25), 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+#fastfetch-led {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: #7dff9a;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #7dff9a, 0 0 16px rgba(125, 255, 154, 0.6);
+    animation: fastfetch-led-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes fastfetch-screen-flicker {
+    0% {
+        opacity: 1;
+    }
+    48% {
+        opacity: 1;
+    }
+    49% {
+        opacity: 0.94;
+    }
+    50% {
+        opacity: 1;
+    }
+    76% {
+        opacity: 1;
+    }
+    77% {
+        opacity: 0.97;
+    }
+    78% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fastfetch-cursor-blink {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fastfetch-rollbar {
+    0% {
+        transform: translateY(-30%);
+    }
+    100% {
+        transform: translateY(460%);
+    }
+}
+
+@keyframes fastfetch-noise {
+    0% {
+        background-position: 0px 0px;
+    }
+    25% {
+        background-position: 45px 20px;
+    }
+    50% {
+        background-position: -30px 60px;
+    }
+    75% {
+        background-position: 25px -40px;
+    }
+    100% {
+        background-position: -55px -25px;
+    }
+}
+
+@keyframes fastfetch-led-pulse {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.55;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    #fastfetch-monitor {
+        padding: 18px 18px 14px 18px;
+        border-radius: 24px;
+    }
+
+    #fastfetch-screen-frame {
+        padding: 10px;
+        border-radius: 22px;
+    }
+
+    #fastfetch-screen {
+        min-height: 320px;
+        padding: 18px;
+        border-radius: 6% / 9%;
+    }
+
+    #fastfetch-output {
+        font-size: clamp(6px, 1.05vw, 12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #fastfetch-screen,
+    #fastfetch-cursor,
+    #fastfetch-rollbar,
+    #fastfetch-noise,
+    #fastfetch-led {
+        animation: none;
+    }
+
+    #fastfetch-rollbar {
+        display: none;
+    }
+}

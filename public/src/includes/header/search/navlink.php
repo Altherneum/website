@@ -206,6 +206,7 @@
                 <a href="/outils/cube"><img src="/src/assets/svg/cube.svg" class="svg" alt="">3D Cube</a>
                 <a href="/outils/console"><img src="/src/assets/svg/console.svg" class="svg" alt="">Console</a>
                 <a href="/outils/noise"><img src="/src/assets/svg/tv2.svg" class="svg" alt="">TV-noise</a>
+                <a href="/outils/fastfetch"><img src="/src/assets/svg/console.svg" class="svg" alt="">Fastfetch rétro</a>
                 <hr>
                 <a href="/games/shopTitans"><img src="/src/assets/image/ShopTitans.webp" alt="">ShopTitans</a>
                 <a href="/games/minesweeper"><img src="/src/assets/svg/bomb.svg" class="svg" alt="">MineSweeper</a>
