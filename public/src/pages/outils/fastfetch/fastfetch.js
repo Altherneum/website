@@ -21,16 +21,6 @@
         lines.pop();
     }
 
-    var reducedMotion = false;
-    if (window.matchMedia) {
-        reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    }
-
-    if (reducedMotion) {
-        output.textContent = lines.join("\n");
-        return;
-    }
-
     var cursor = document.createElement("span");
     cursor.id = "fastfetch-cursor";
     cursor.setAttribute("aria-hidden", "true");
