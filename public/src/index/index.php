@@ -62,7 +62,7 @@
         }
     }
 
-    $x = rand(0, 10);
+    $x = rand(0, 11);
     echo '<hr>';
     echo '<br class="padding">';
     if($x == 0){
@@ -99,6 +99,9 @@
     }
     else if($x == 10){
         include $_SERVER['DOCUMENT_ROOT'] . '/src/pages/admin/donation/donation.html';
+    }
+    else if($x == 11){
+        include $_SERVER['DOCUMENT_ROOT'] . '/src/pages/outils/fastfetch/fastfetch.html';
     }
     echo '<br class="padding">';
 
