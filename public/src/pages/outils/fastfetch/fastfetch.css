@@ -305,17 +305,3 @@
         font-size: clamp(6px, 1.05vw, 12px);
     }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    #fastfetch-screen,
-    #fastfetch-cursor,
-    #fastfetch-rollbar,
-    #fastfetch-noise,
-    #fastfetch-led {
-        animation: none;
-    }
-
-    #fastfetch-rollbar {
-        display: none;
-    }
-}
