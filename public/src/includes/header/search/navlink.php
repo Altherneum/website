@@ -164,10 +164,12 @@
             <div>
                 <a href="/cours/readme"><img src="/src/assets/svg/note.svg" class="svg">Read me</a>
                 <hr>
+                <a href="/cours/retraite"><img src="/src/assets/svg/old-man.svg" class="svg" alt="">Retraite</a>
+                <hr>
                 <a href="/cours/lm-studio"><img src="/src/assets/svg/ai-ml.svg" class="svg" alt="">LM-Studio</a>
                 <a href="/cours/google-dorks"><img src="/src/assets/svg/note.svg" class="svg" alt="">Google dorks</a>
                 <a href="/cours/google-doodle"><img src="/src/assets/svg/note.svg" class="svg" alt="">Google doodle</a>
-                <a style="display: none;" href="/cours/github-readocdme"><img src="/src/assets/svg/trademark/github.svg" class="svg" alt="">Github README</a>
+                <a style="display: none;" href="/cours/github-readme"><img src="/src/assets/svg/trademark/github.svg" class="svg" alt="">Github README</a>
                 <a style="display: none;" href=""><img src="/src/assets/svg/languages/java.svg" class="svg" alt="">Java</a>
                 <a style="display: none;" href=""><img src="/src/assets/svg/languages/dotnet.svg" class="svg" alt="">.NET</a>
                 <a style="display: none;" href=""><img src="/src/assets/svg/languages/php.svg" class="svg" alt="">PHP</a>
@@ -290,8 +292,6 @@
             <a href="/admin/to-watch"><img src="/src/assets/svg/help-question.svg" class="svg" alt="">À voir</a>
             <a href="/admin/video"><img src="/src/assets/svg/tv2.svg" class="svg" alt="">Vidéos</a>
             <hr>
-            <a href="/admin/lang" style="display: none;"><img src="/src/assets/svg/language.svg" class="svg" alt="">Techno</a>
-            <a href="/admin/jeu" style="display: none;"><img src="/src/assets/svg/game.svg" class="svg" alt="">Jeu</a>
             <a href="/admin/music"><img src="/src/assets/svg/music.svg" class="svg" alt="">Musique</a>
             <a href="/admin/contact"><img src="/src/assets/svg/contact.svg" class="svg" alt="">Contact</a>
             <a href="/admin/donation"><img src="/src/assets/svg/donation.svg" class="svg" alt="">Donation</a>

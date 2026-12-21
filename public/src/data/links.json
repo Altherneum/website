@@ -365,7 +365,7 @@
             "svg": "/src/assets/svg/note.svg"
         },
         {
-            "href": "/github/altherneum.github.io",
+            "href": "/github/Altherneum.github.io",
             "tag": "Repo Github ReadMe Web",
             "title": "Repo du site Altherneum.github.io",
             "svg": "/src/assets/svg/trademark/repo.svg"
@@ -659,6 +659,12 @@
             "svg": "/src/assets/svg/note.svg"
         },
         {
+            "href": "/cours/retraite",
+            "tag": "Cours",
+            "title": "Système de retraite",
+            "svg": "/src/assets/svg/old-man.svg"
+        },
+        {
             "href": "/cours/sql",
             "tag": "Cours Web",
             "title": "SQL",
@@ -671,7 +677,7 @@
             "svg": "/src/assets/svg/languages/html.svg"
         },
         {
-            "href": "/cours/Windows",
+            "href": "/cours/windows",
             "tag": "Cours Windows CMD OS",
             "title": "Windows et ses commandes et astuces",
             "svg": "/src/assets/svg/console.svg"
