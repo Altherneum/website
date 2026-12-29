@@ -1360,13 +1360,19 @@
         },
         {
             "href": "https://translate.google.fr/",
+            "title": "Google Traduction",
+            "tag": "Google URL Web Outils",
+            "svg": "/src/assets/svg/langue.svg"
+        },
+        {
+            "href": "https://translate.google.fr/?sl=auto&tl=en&op=translate",
             "title": "Traduction vers l'Anglais",
             "tag": "Google URL Web Outils Queryable",
             "queryURL": "https://translate.google.fr/?sl=auto&tl=en&op=translate&text=",
             "svg": "/src/assets/svg/langue.svg"
         },
         {
-            "href": "https://translate.google.fr/",
+            "href": "https://translate.google.fr/?sl=auto&tl=fr&op=translate",
             "title": "Traduction vers le Français",
             "tag": "Google URL Web Outils Queryable",
             "queryURL": "https://translate.google.fr/?sl=auto&tl=fr&op=translate&text=",
