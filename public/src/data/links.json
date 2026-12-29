@@ -1522,20 +1522,26 @@
         },
         {
             "href": "https://dnschecker.org/",
+            "title": "DNS checker",
+            "tag": "URL outils web OpSec IP Network",
+            "svg": "/src/assets/svg/ip.svg"
+        },
+        {
+            "href": "https://dnschecker.org/#A/",
             "title": "DNS checker CNAME ➡️ A",
             "tag": "URL Queryable outils web OpSec IP Network",
             "svg": "/src/assets/svg/ip.svg",
             "queryURL": "https://dnschecker.org/#A/"
         },
         {
-            "href": "https://dnschecker.org/",
+            "href": "https://dnschecker.org/#CNAME/",
             "title": "DNS checker CNAME ➡️ CNAME",
             "tag": "URL Queryable outils web OpSec IP Network",
             "svg": "/src/assets/svg/ip.svg",
             "queryURL": "https://dnschecker.org/#CNAME/"
         },
         {
-            "href": "https://dnschecker.org/",
+            "href": "https://dnschecker.org/#SRV/",
             "title": "DNS checker SRV ➡️ CNAME:Port",
             "tag": "URL Queryable outils web OpSec IP Network",
             "svg": "/src/assets/svg/ip.svg",
