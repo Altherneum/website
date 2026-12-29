@@ -1383,7 +1383,7 @@
             "href": "https://keep.google.com/",
             "title": "Goole notes",
             "tag": "Google URL Web Outils Queryable",
-            "queryURL": "https://keep.google.com/#search/text%253D",
+            "queryURL": "https://keep.google.com/#search/text/",
             "svg": "/src/assets/svg/note.svg"
         },
         {
@@ -1439,8 +1439,8 @@
             "svg": "/src/assets/svg/chart-column.svg"
         },
         {
-            "href": "https://keep.google.com/",
-            "title": "Google Notes",
+            "href": "https://keep.google.com/u/1/",
+            "title": "Google Notes user 1",
             "tag": "Google Queryable URL Web Outils",
             "queryURL": "https://keep.google.com/u/1/#search/text/",
             "svg": "/src/assets/svg/book.svg"
