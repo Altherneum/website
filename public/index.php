@@ -1,7 +1,6 @@
 <?php
     $renderStartTime = microtime(true);
-    require_once __DIR__ . '/src/php/page_output.php';
-    pageOutputStart();
+    ob_start();
     $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
     if ($path !== '/' && file_exists(__DIR__ . $path)) {
         return false;
@@ -196,12 +195,6 @@
     <script src="/src/js/visitor-event.js"></script>
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/src/includes/header/header.php'; ?>
-    <?php
-        // Envoie le header et la barre de recherche au navigateur avant le contenu.
-        // Sur /admin/music et /admin/video (milliers de cartes), la recherche est
-        // ainsi utilisable sans attendre la fin du rendu de l'article.
-        pageOutputFlush();
-    ?>
 
     <div id="content">
         <div id="content-left" style="display: none;">

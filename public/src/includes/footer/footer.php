@@ -29,9 +29,7 @@
             </div>
             <div class="render-weight">
                 <?php
-                    // additionne les octets deja envoyes par pageOutputFlush()
-                    // et ceux encore presents dans le tampon.
-                    $taille = pageOutputLength();
+                    $taille = ob_get_length();
                     $taille_ko = round($taille / 1024, 2);
                     echo '<p>Poids de la page (HTML jusqu\'ici)</p><p class="render-weight-num"> ' . $taille_ko . '</p><p class="render-weight-ko"> ko</p>';
                     ob_end_flush();
