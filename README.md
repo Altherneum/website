@@ -113,20 +113,27 @@ start.sh
     - une vidéo seule n'est bouclée que si l'URL contient aussi `playlist=<videoID>` (règle YouTube)
     - les Shorts s'ouvrent sur `/shorts/<id>` (sans `/shorts/`, YouTube renvoie une 404)
 - La recherche utilise `/api/search?q=` ([./public/src/php/api/search.php](/public/src/php/api/search.php))
-### Rafraîchissement YouTube
-- [./public/src/php/media-refresh.php](/public/src/php/media-refresh.php) met à jour `title`, `thumbnail`, `status` et `checkedAt`
+### Rafraîchissement des médias
+- [./public/src/php/media-refresh.php](/public/src/php/media-refresh.php) lance les scripts YouTube, films et liens
+- [./public/src/php/media-refresh-youtube.php](/public/src/php/media-refresh-youtube.php) met à jour `music.json` et `video.json` (`title`, `thumbnail`, `status`, `checkedAt`)
   - `title` : titre renvoyé par YouTube (jamais `text`, qui est le titre maintenu à la main)
   - `thumbnail` : URL de la miniature YouTube
   - `status` : `400`, `401`, `403` ou `404` si la vidéo est indisponible (absent si elle fonctionne)
   - `checkedAt` : date du dernier contrôle, une entrée est revérifiée après 24 h
+- [./public/src/php/media-refresh-movie.php](/public/src/php/media-refresh-movie.php) vérifie `films.json` (films, animes, séries, to-watch)
+  - signale les `filmID` en double
+  - télécharge les affiches manquantes dans `public/src/assets/image/film/<filmID>.jpg`
+  - utilise l'API de suggestion IMDb (`https://v3.sg.media-imdb.com/suggestion/x/<FILM_IMDB_ID>.json`) sans clé
+- [./public/src/php/media-refresh-links.php](/public/src/php/media-refresh-links.php) vérifie `links.json`
+  - signale les URLs (`href`) en double
 - Lancer manuellement :
-  - `php public/src/php/media-refresh.php` : seulement les entrées de plus de 24 h
-  - `php public/src/php/media-refresh.php --force` : toutes les entrées
+  - `php public/src/php/media-refresh.php` : seulement les entrées de plus de 24 h et les affiches manquantes
+  - `php public/src/php/media-refresh.php --force` : toutes les entrées et toutes les affiches
   - `php public/src/php/media-refresh.php --limit=10 --dry-run` : test sans écriture
 - Cron installé par `install.sh` (toutes les heures) :
   - `0 * * * * cd <repo> && php public/src/php/media-refresh.php >> logs/media-refresh.log 2>&1`
 - Webhook Discord (optionnel) : `DISCORD_WEBHOOK_MEDIA` dans `.env`
-  - envoie un message si des `videoID` sont en double ou si YouTube répond `400`
+  - envoie un message si des `videoID` ou `filmID` sont en double ou si YouTube répond `400`
   - vide = notifications désactivées
   - le même jeu d'anomalies n'est notifié qu'une fois
 
