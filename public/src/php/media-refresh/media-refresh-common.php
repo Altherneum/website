@@ -11,9 +11,9 @@ function mediaRefreshCliGuard() {
 
 // Charge le .env du site et l'utilitaire d'envoi de webhook Discord.
 function mediaRefreshLoadEnv($root) {
-    require_once __DIR__ . '/loadEnv.php';
+    require_once dirname(__DIR__) . '/loadEnv.php';
     loadEnv($root . '/.env');
-    require_once __DIR__ . '/discord_hook.php';
+    require_once dirname(__DIR__) . '/discord_hook.php';
 }
 
 // Lit les options communes : --force, --dry-run, --limit=N, --concurrency=N.
@@ -96,9 +96,11 @@ function mediaRefreshWriteJson($path, $entries) {
 
 // Detecte les identifiants presents plusieurs fois dans un fichier.
 // Ajoute une ligne lisible par doublon dans $report['duplicates'].
-function mediaRefreshFindDuplicates($name, $entries, $idField, &$report) {
+// $normalizer : fonction optionnelle qui transforme l'identifiant avant comparaison.
+function mediaRefreshFindDuplicates($name, $entries, $idField, &$report, $normalizer = null) {
     $counts = [];
     $categories = [];
+    $displayValues = [];
 
     foreach ($entries as $entry) {
         if (!isset($entry[$idField])) {
@@ -110,24 +112,33 @@ function mediaRefreshFindDuplicates($name, $entries, $idField, &$report) {
             continue;
         }
 
-        if (!isset($counts[$identifier])) {
-            $counts[$identifier] = 0;
-            $categories[$identifier] = '';
-            if (isset($entry['category'])) {
-                $categories[$identifier] = (string) $entry['category'];
+        $key = $identifier;
+        if ($normalizer !== null) {
+            $normalized = call_user_func($normalizer, $identifier);
+            if ($normalized !== '') {
+                $key = $normalized;
             }
         }
-        $counts[$identifier]++;
+
+        if (!isset($counts[$key])) {
+            $counts[$key] = 0;
+            $categories[$key] = '';
+            $displayValues[$key] = $identifier;
+            if (isset($entry['category'])) {
+                $categories[$key] = (string) $entry['category'];
+            }
+        }
+        $counts[$key]++;
     }
 
-    foreach ($counts as $identifier => $count) {
+    foreach ($counts as $key => $count) {
         if ($count < 2) {
             continue;
         }
 
-        $line = $name . ' : ' . $identifier . ' (x' . $count . ')';
-        if ($categories[$identifier] !== '') {
-            $line .= ' ' . $categories[$identifier];
+        $line = $name . ' : ' . $displayValues[$key] . ' (x' . $count . ')';
+        if ($categories[$key] !== '') {
+            $line .= ' ' . $categories[$key];
         }
         $report['duplicates'][] = $line;
     }

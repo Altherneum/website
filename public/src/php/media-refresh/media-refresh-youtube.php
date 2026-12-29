@@ -1,7 +1,7 @@
 <?php
 // Rafraichit les listes media depuis YouTube (oEmbed) : titre, miniature et statut.
 // Lance par media-refresh.php ou directement en CLI :
-//   php public/src/php/media-refresh-youtube.php
+//   php public/src/php/media-refresh/media-refresh-youtube.php
 //
 // Options :
 //   --force              ignore la duree de validite (24 h)
@@ -17,7 +17,7 @@ require_once __DIR__ . '/media-refresh-common.php';
 
 mediaRefreshCliGuard();
 
-$root = dirname(__DIR__, 3);
+$root = dirname(__DIR__, 4);
 mediaRefreshLoadEnv($root);
 
 set_time_limit(0);
@@ -201,7 +201,6 @@ function refreshFile($name, $path, $ttl, $force, $limit, $concurrency, $dryRun, 
             if ($code === 429) {
                 $stop = true;
                 curl_multi_remove_handle($multi, $handle);
-                curl_close($handle);
                 continue;
             }
 
@@ -227,7 +226,6 @@ function refreshFile($name, $path, $ttl, $force, $limit, $concurrency, $dryRun, 
             }
 
             curl_multi_remove_handle($multi, $handle);
-            curl_close($handle);
         }
         curl_multi_close($multi);
 

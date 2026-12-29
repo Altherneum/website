@@ -5,7 +5,7 @@
 //     (https://v3.sg.media-imdb.com/suggestion/x/<FILM_IMDB_ID>.json)
 //
 // Lance par media-refresh.php ou directement en CLI :
-//   php public/src/php/media-refresh-movie.php
+//   php public/src/php/media-refresh/media-refresh-movie.php
 //
 // Options :
 //   --force              retelecharge les affiches deja presentes
@@ -17,7 +17,7 @@ require_once __DIR__ . '/media-refresh-common.php';
 
 mediaRefreshCliGuard();
 
-$root = dirname(__DIR__, 3);
+$root = dirname(__DIR__, 4);
 mediaRefreshLoadEnv($root);
 
 set_time_limit(0);
@@ -96,6 +96,7 @@ function movieRefreshMultiFetch($requests, $concurrency, $timeout) {
 
         foreach ($handles as $key => $handle) {
             $code = (int) curl_getinfo($handle, CURLINFO_HTTP_CODE);
+            $contentType = (string) curl_getinfo($handle, CURLINFO_CONTENT_TYPE);
             $body = curl_multi_getcontent($handle);
             if ($body === null) {
                 $body = '';
@@ -103,14 +104,58 @@ function movieRefreshMultiFetch($requests, $concurrency, $timeout) {
             $responses[$key] = [
                 'code' => $code,
                 'body' => $body,
+                'type' => $contentType,
             ];
             curl_multi_remove_handle($multi, $handle);
-            curl_close($handle);
         }
         curl_multi_close($multi);
     }
 
     return $responses;
+}
+
+// Verifie que la reponse telechargee est bien une image.
+function movieRefreshIsValidImage($body, $contentType) {
+    if ($body === '') {
+        return false;
+    }
+
+    $contentType = strtolower(trim($contentType));
+    if (strpos($contentType, 'image/') !== 0) {
+        return false;
+    }
+
+    if (function_exists('getimagesizefromstring')) {
+        $imageInfo = @getimagesizefromstring($body);
+        if ($imageInfo === false) {
+            return false;
+        }
+    }
+    else if (substr($body, 0, 3) !== "\xFF\xD8\xFF") {
+        // Repli si l'extension PHP GD n'est pas disponible : les trois premiers octets
+        // FF D8 FF sont la signature binaire d'un fichier JPEG valide.
+        return false;
+    }
+
+    return true;
+}
+
+// Verifie qu'une affiche existante est un fichier image non vide et lisible.
+function movieRefreshImageFileIsValid($path) {
+    if (!is_file($path)) {
+        return false;
+    }
+
+    $fileSize = @filesize($path);
+    if ($fileSize === false || $fileSize < 1) {
+        return false;
+    }
+
+    if (@getimagesize($path) === false) {
+        return false;
+    }
+
+    return true;
 }
 
 // Ecrit une image de facon atomique (fichier temporaire puis rename).
@@ -162,7 +207,7 @@ foreach ($films as $film) {
     }
 
     $imagePath = $imageDir . '/' . $filmID . '.jpg';
-    if ($force === false && is_file($imagePath)) {
+    if ($force === false && movieRefreshImageFileIsValid($imagePath)) {
         continue;
     }
 
@@ -176,7 +221,8 @@ $stats = [
     'targets' => count($targets),
     'downloaded' => 0,
     'skipped' => 0,
-    'failed' => 0,
+    'apiFailed' => 0,
+    'downloadFailed' => 0,
 ];
 
 if (count($targets) === 0) {
@@ -193,7 +239,7 @@ else {
     $imageRequests = [];
     foreach ($targets as $filmID) {
         if (!isset($suggestions[$filmID]) || $suggestions[$filmID]['code'] !== 200) {
-            $stats['failed']++;
+            $stats['apiFailed']++;
             continue;
         }
         $imageUrl = movieRefreshParseImageUrl($filmID, $suggestions[$filmID]['body']);
@@ -208,7 +254,7 @@ else {
         echo 'films : ' . $stats['targets'] . ' images a verifier, '
             . count($imageRequests) . ' a telecharger, '
             . $stats['skipped'] . ' sans image, '
-            . $stats['failed'] . ' echecs (dry-run)' . PHP_EOL;
+            . $stats['apiFailed'] . ' echecs IMDb (dry-run)' . PHP_EOL;
     }
     else {
         if (!is_dir($imageDir)) {
@@ -219,18 +265,22 @@ else {
         $imageResponses = movieRefreshMultiFetch($imageRequests, $concurrency, 20);
         foreach ($imageRequests as $filmID => $imageUrl) {
             if (!isset($imageResponses[$filmID])) {
-                $stats['failed']++;
+                $stats['downloadFailed']++;
                 continue;
             }
             $response = $imageResponses[$filmID];
-            if ($response['code'] !== 200 || $response['body'] === '') {
-                $stats['failed']++;
+            if ($response['code'] !== 200) {
+                $stats['downloadFailed']++;
+                continue;
+            }
+            if (movieRefreshIsValidImage($response['body'], $response['type']) === false) {
+                $stats['downloadFailed']++;
                 continue;
             }
 
             $imagePath = $imageDir . '/' . $filmID . '.jpg';
             if (movieRefreshWriteImage($imagePath, $response['body']) === false) {
-                $stats['failed']++;
+                $stats['downloadFailed']++;
                 continue;
             }
             $stats['downloaded']++;
@@ -239,7 +289,8 @@ else {
         echo 'films : ' . $stats['targets'] . ' images verifiees, '
             . $stats['downloaded'] . ' telechargees, '
             . $stats['skipped'] . ' sans image, '
-            . $stats['failed'] . ' echecs' . PHP_EOL;
+            . $stats['apiFailed'] . ' echecs IMDb, '
+            . $stats['downloadFailed'] . ' echecs telechargement' . PHP_EOL;
     }
 }
 

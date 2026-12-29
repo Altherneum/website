@@ -1,9 +1,9 @@
 <?php
 // Rafraichit les listes media : lance les scripts YouTube, films et liens.
 // A lancer en CLI uniquement, par cron :
-//   0 * * * * cd /chemin/du/repo && php public/src/php/media-refresh.php
+//   0 * * * * cd /chemin/du/repo && php public/src/php/media-refresh/media-refresh.php
 //
-// Options communes transmises aux deux scripts :
+// Options communes transmises aux trois scripts :
 //   --force              ignore la duree de validite ou force les images
 //   --dry-run            affiche ce qui serait fait, sans ecrire ni notifier
 //   --limit=N            ne traite que N entrees par fichier

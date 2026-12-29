@@ -233,7 +233,7 @@ install_media_cron() {
     local php_path
     php_path=$(command -v php)
 
-    local cron_line="0 * * * * cd $repo_dir && $php_path public/src/php/media-refresh.php >> $repo_dir/logs/media-refresh.log 2>&1"
+    local cron_line="0 * * * * cd $repo_dir && $php_path public/src/php/media-refresh/media-refresh.php >> $repo_dir/logs/media-refresh.log 2>&1"
 
     if [ -n "$GITHUB_ACTIONS" ] || [ -n "$CI" ]; then
         return
