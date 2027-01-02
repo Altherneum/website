@@ -1595,6 +1595,48 @@
             "queryURL": "https://3000.code.altherneum.fr/"
         },
         {
+            "href": "https://who.is/",
+            "title": "who.is",
+            "tag": "IP Queryable URL Outils OpSec Web",
+            "svg": "/src/assets/svg/ip.svg",
+            "queryURL": "https://who.is/whois-ip/reverse/"
+        },
+        {
+            "href": "https://search.criminalip.io/",
+            "title": "search criminal ip",
+            "tag": "IP Queryable URL Outils OpSec Web",
+            "svg": "/src/assets/svg/ip.svg",
+            "queryURL": "https://search.criminalip.io/asset/report/"
+        },
+        {
+            "href": "https://www.hostip.fr/",
+            "title": "hostip",
+            "tag": "IP Queryable URL Outils OpSec Web",
+            "svg": "/src/assets/svg/ip.svg",
+            "queryURL": "https://www.hostip.fr/?ip="
+        },
+        {
+            "href": "https://ip-api.com/",
+            "title": "ip api",
+            "tag": "IP Queryable URL Outils OpSec Web",
+            "svg": "/src/assets/svg/ip.svg",
+            "queryURL": "https://ip-api.com/#"
+        },
+        {
+            "href": "https://www.maxmind.com/",
+            "title": "Maxmind geo ip",
+            "tag": "IP Queryable URL Outils OpSec Web",
+            "svg": "/src/assets/svg/ip.svg",
+            "queryURL": "https://www.maxmind.com/en/geoip-web-services-demo/"
+        },
+        {
+            "href": "https://iplocation.io/",
+            "title": "iplocation .io",
+            "tag": "IP Queryable URL Outils OpSec Web",
+            "svg": "/src/assets/svg/ip.svg",
+            "queryURL": "https://iplocation.io/fr/ip/"
+        },
+        {
             "href": "https://ipinfo.io/",
             "title": "ipinfo.io",
             "tag": "IP Queryable URL Outils OpSec Web",
