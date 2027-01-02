@@ -1919,6 +1919,18 @@
             "svg": "/src/assets/svg/trademark/repo.svg",
             "tag": "Outils Web URL Admin OpSec Repo Github",
             "title": "Forgejo - Web Git"
+        },
+        {
+            "href": "https://frenchbreaches.com/",
+            "svg": "/src/assets/svg/storage.svg",
+            "tag": "Outils Web URL OpSec",
+            "title": "French breaches"
+        },
+        {
+            "href": "https://bonjourlafuite.eu.org/",
+            "svg": "/src/assets/svg/storage.svg",
+            "tag": "Outils Web URL OpSec",
+            "title": "Bonjour la fuite - C’est qui qui a fuité aujourd’hui ?"
         }
     ]
 }
